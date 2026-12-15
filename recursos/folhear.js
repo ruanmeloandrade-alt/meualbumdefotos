@@ -36,7 +36,7 @@ window.folhearAlbum = function({book, leaves, turn, retrato, atual, total, mostr
       const corte=criar(pai,'face-folha'+(ladoB?' verso-folha':''))
       const base=criar(corte,'papel-folha')
       base.style.width=px(papel)
-      base.style.left=px(.6-inicio)
+      base.style.left=px(1.85-inicio)
       if(!original)return
       const copia=original.cloneNode(true)
       copia.style.left=px(ladoB?papel-conteudo-margem:margem)

@@ -79,6 +79,7 @@ for(const i of todas){
   item.className='photo'+(fotos[i].larga?' wide':'')
   item.id='foto-'+i
   if(fotos[i].foco)item.style.setProperty('--foco',fotos[i].foco)
+  if(fotos[i].celular)item.style.setProperty('--celular',fotos[i].celular)
   const abrir=document.createElement('button')
   abrir.className='view'
   abrir.setAttribute('aria-label','Ampliar foto '+(i+1)+' • '+fotos[i].alt)
@@ -125,7 +126,10 @@ el('share').onclick=async()=>{
   share.showModal()
 }
 el('cancel').onclick=()=>share.close()
-share.onclick=e=>{if(e.target===share&&e.clientY<share.getBoundingClientRect().top)share.close()}
+share.onclick=e=>{
+  const r=share.getBoundingClientRect()
+  if(e.target===share&&(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right))share.close()
+}
 el('url').onclick=()=>el('url').select()
 el('copy').onclick=async()=>{
   try{
@@ -139,7 +143,7 @@ el('copy').onclick=async()=>{
 }
 
 
-let invertendo=false,fila=todas,pos=0,relogio,rodando=false,toque=null,ampliada=false,arrastou=false
+let vendoFavoritas=false,fila=todas,pos=0,relogio,rodando=false,toque=null,ampliada=false,arrastou=false
 const progresso=document.querySelector('.progress')
 function zoom(ativo,x=.5,y=.5){
   ampliada=ativo
@@ -200,7 +204,7 @@ function mudar(passo){
   carregar()
 }
 function exibir(i,auto=false,favoritas=false){
-  invertendo=favoritas
+  vendoFavoritas=favoritas
   fila=favoritas?selecionadas():[...todas]
   pos=Math.max(0,fila.indexOf(i))
   for(const id of ['prev','next','play'])el(id).hidden=fila.length<2
@@ -233,7 +237,7 @@ el('play').onclick=()=>{
 }
 el('like').onclick=()=>{
   favoritar(fila[pos])
-  if(invertendo&&!curtidas.has(fotos[fila[pos]].src)){
+  if(vendoFavoritas&&!curtidas.has(fotos[fila[pos]].src)){
     fila=selecionadas()
     if(!fila.length){fechar();return}
     pos%=fila.length

@@ -1,0 +1,332 @@
+'use strict'
+const icons = {
+  logo:'<svg viewBox="0 0 46 44"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 10-3 .9a3 3 0 0 0-2.2 3.7l5.9 23.9a3 3 0 0 0 3.6 2.2L32 36.5"/><path d="M29 6H15a3 3 0 0 0-3 3v24a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3V17M12 29l8-9 6 6 4-4 10 9"/><circle cx="22" cy="14" r="2.5"/></g><path fill="currentColor" stroke="none" d="M38 0c.9 6.5 2.1 7.9 8 9-5.9 1.1-7.1 2.5-8 9-.9-6.5-2.1-7.9-8-9 5.9-1.1 7.1-2.5 8-9Z"/></svg>',
+  branch:'<svg viewBox="0 0 54 36" style="stroke-width:1.35"><path d="M52 28Q34 25 8 9M40 25Q30 16 30 8M31 17l-1-7m4 9 1-8m2 11 3-8m0 11 4-6M29 19Q15 20 5 15m14 4-8 2m13-1-7 4m11-4-6 6m-4-11-4-8m9 10-3-7m7 9-2-6M7 9l-5-5m7 6-7-1m10 2L8 4"/><g fill="currentColor" stroke="none"><circle cx="32" cy="27" r="2.8"/><circle cx="39" cy="30" r="2.15"/><path d="M46 1c.65 5.7 1.6 6.6 6.5 7.5C47.6 9.4 46.65 10.3 46 16c-.65-5.7-1.6-6.6-6.5-7.5C44.4 7.6 45.35 6.7 46 1Z"/></g></svg>',
+  star:'<svg viewBox="0 0 24 24" style="stroke-width:1.2"><path d="M12 1Q13 11 21 12Q13 13 12 23Q11 13 3 12Q11 11 12 1Z"/><path d="m5 5 2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  list:'<rect x="3" y="3.5" width="18" height="7" rx="1.2"/><rect x="3" y="14" width="18" height="7" rx="1.2"/>',
+  share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/>',
+  play:'<path d="M6 4.6q0-2.1 1.9-1L20 10.7q1.8 1.3 0 2.6L7.9 20.4Q6 21.5 6 19.4Z" fill="currentColor" stroke="none"/>',
+  pause:'<path d="M7.8 5v14M16.2 5v14" stroke-width="4"/>',
+  expand:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
+  download:'<path d="M12 2.7v12.5m-5-5 5 5 5-5M3.5 15.5v3.3a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-3.3"/>',
+  heart:'<path d="M12 21C10.5 19.7 2 14.2 2 8.3 2 2.5 8.8 1 12 6c3.2-5 10-3.5 10 2.3 0 5.9-8.5 11.4-10 12.7Z"/>',
+  close:'<path d="M5 5l14 14M19 5 5 19"/>',
+  zoomin:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7.5 10.5h6m-3-3v6"/>',
+  zoomout:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7.5 10.5h6"/>',
+  prev:'<path d="m15 5-7 7 7 7"/>',next:'<path d="m9 5 7 7-7 7"/>',
+  copy:'<rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4.7A1.7 1.7 0 0 0 13.8 3h-9A1.8 1.8 0 0 0 3 4.8v9a1.7 1.7 0 0 0 1.7 1.7H5"/>'
+}
+function icon(name){
+  const svg=icons[name]
+  return svg.startsWith('<svg') ? svg.replace('<svg ','<svg aria-hidden="true" ') : '<svg aria-hidden="true" viewBox="0 0 24 24">'+svg+'</svg>'
+}
+document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon)})
+
+const el=id=>document.getElementById(id)
+const album=JSON.parse(el('album-data').textContent)
+const fotos=album.fotos, todas=fotos.map((_,i)=>i)
+const src=i=>'fotos/'+encodeURIComponent(fotos[i].src)
+const nome=i=>album.id+'-'+String(i+1).padStart(2,'0')+'.'+fotos[i].src.split('.').pop()
+const capa=fotos.findIndex(f=>el('cover').getAttribute('src')==='fotos/'+f.src)
+const chave='album:v1:'+album.id
+const galeria=el('gallery'),viewer=el('viewer'),grande=el('large'),frame=el('frame')
+const selecionadas=()=>todas.filter(i=>curtidas.has(fotos[i].src))
+const pressionar=(botao,ativo)=>botao.setAttribute('aria-pressed',String(ativo))
+const rotulo=(botao,texto)=>{botao.title=texto;botao.setAttribute('aria-label',texto)}
+let curtidas=new Set(),somenteFavoritas=false,armazenamento=true,avisoId
+try {curtidas=new Set(JSON.parse(localStorage.getItem(chave)||'[]'))}catch{armazenamento=false}
+function aviso(mensagem){
+  clearTimeout(avisoId)
+  el('toast').textContent=mensagem
+  el('toast').classList.add('active')
+  avisoId=setTimeout(()=>el('toast').classList.remove('active'),3400)
+}
+function marcar(botao,i){
+  const ativa=curtidas.has(fotos[i].src)
+  pressionar(botao,ativa)
+  rotulo(botao,(ativa?'Remover das favoritas':'Favoritar foto')+' • '+(i+1))
+}
+function favoritar(i){
+  const foto=fotos[i].src
+  if(curtidas.has(foto)) curtidas.delete(foto)
+  else curtidas.add(foto)
+  try {localStorage.setItem(chave,JSON.stringify([...curtidas]))}catch{armazenamento=false}
+  marcar(el('fav-'+i),i)
+  if(viewer.open)marcar(el('like'),i)
+  filtrar(somenteFavoritas)
+  if(!armazenamento&&!viewer.open)aviso('Favoritas disponíveis apenas enquanto esta página estiver aberta.')
+}
+function filtrar(ativas){
+  somenteFavoritas=ativas
+  const n=selecionadas().length
+  pressionar(el('all'),!ativas)
+  pressionar(el('favorites'),ativas)
+  el('nlikes').hidden=n===0
+  el('nlikes').textContent=n
+  for(const i of todas)el('foto-'+i).hidden=ativas&&!curtidas.has(fotos[i].src)
+  document.querySelector('.empty').hidden=!ativas||n>0
+  document.querySelector('.favnote').hidden=!ativas||!n
+  if(!armazenamento)document.querySelector('.favnote p').textContent='As favoritas ficam salvas enquanto esta página estiver aberta.'
+}
+function modo(unica){
+  galeria.classList.toggle('single',unica)
+  pressionar(el('grid'),!unica)
+  pressionar(el('list'),unica)
+}
+for(const i of todas){
+  const item=document.createElement('article')
+  item.className='photo'+(fotos[i].larga?' wide':'')
+  item.id='foto-'+i
+  if(fotos[i].foco)item.style.setProperty('--foco',fotos[i].foco)
+  const abrir=document.createElement('button')
+  abrir.className='view'
+  abrir.setAttribute('aria-label','Ampliar foto '+(i+1)+' • '+fotos[i].alt)
+  abrir.onclick=()=>exibir(i,false,somenteFavoritas)
+  const imagem=new Image()
+  imagem.alt=fotos[i].alt
+  imagem.loading='lazy'
+  imagem.decoding='async'
+  imagem.src=src(i)
+  abrir.append(imagem)
+  const coracao=document.createElement('button')
+  coracao.className='like round'
+  coracao.id='fav-'+i
+  coracao.innerHTML=icon('heart')
+  coracao.onclick=()=>favoritar(i)
+  marcar(coracao,i)
+  const baixarFoto=document.createElement('a')
+  baixarFoto.className='save round'
+  baixarFoto.href=src(i)
+  baixarFoto.download=nome(i)
+  baixarFoto.innerHTML=icon('download')
+  rotulo(baixarFoto,'Baixar foto '+(i+1))
+  item.append(abrir,coracao,baixarFoto)
+  galeria.append(item)
+}
+el('total').textContent=fotos.length+(fotos.length===1?' foto':' fotos')
+el('count').textContent=fotos.length
+el('all').onclick=()=>filtrar(false)
+el('back').onclick=()=>{filtrar(false);el('all').focus()}
+el('favorites').onclick=()=>filtrar(true)
+el('grid').onclick=()=>modo(false)
+el('list').onclick=()=>modo(true)
+filtrar(false)
+
+const share=el('sharing'),url=new URL(location.href)
+url.search=''
+url.hash=''
+el('url').value=url.href
+el('share').onclick=async()=>{
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){
+    try{await navigator.share({title:document.title,url:url.href});return}
+    catch(e){if(e.name==='AbortError')return}
+  }
+  share.showModal()
+}
+el('cancel').onclick=()=>share.close()
+share.onclick=e=>{if(e.target===share&&e.clientY<share.getBoundingClientRect().top)share.close()}
+el('url').onclick=()=>el('url').select()
+el('copy').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(url.href)
+    share.close()
+    aviso('Link do álbum copiado.')
+  }catch{
+    el('url').select()
+    el('copy').lastElementChild.textContent='Selecione e copie o link acima'
+  }
+}
+
+
+let invertendo=false,fila=todas,pos=0,relogio,rodando=false,toque=null,ampliada=false,arrastou=false
+const progresso=document.querySelector('.progress')
+function zoom(ativo,x=.5,y=.5){
+  ampliada=ativo
+  frame.classList.toggle('zoomed',ativo)
+  if(ativo){
+    tocar(false)
+    frame.scrollTo((frame.scrollWidth-frame.clientWidth)*x,(frame.scrollHeight-frame.clientHeight)*y)
+  }else frame.scrollTo(0,0)
+  el('zoom').innerHTML=icon(ativo?'zoomout':'zoomin')
+  rotulo(el('zoom'),ativo?'Reduzir':'Ampliar')
+}
+function armar(){
+  clearTimeout(relogio)
+  progresso.classList.remove('running')
+  if(!rodando||!viewer.open||!grande.complete||!grande.naturalWidth)return
+  void progresso.offsetWidth
+  progresso.classList.add('running')
+  relogio=setTimeout(()=>{
+    if(pos===fila.length-1)tocar(false)
+    else mudar(1)
+  },5000)
+}
+function tocar(ativo){
+  rodando=ativo
+  el('play').innerHTML=icon(ativo?'pause':'play')
+  rotulo(el('play'),ativo?'Pausar apresentação':'Iniciar apresentação')
+  armar()
+}
+function carregar(){
+  const i=fila[pos]
+  zoom(false)
+  el('position').textContent=(pos+1)+' / '+fila.length
+  el('single').href=src(i)
+  el('single').download=nome(i)
+  marcar(el('like'),i)
+  el('error').hidden=true
+  frame.classList.add('waiting')
+  el('zoom').disabled=true
+  grande.hidden=true
+  grande.alt=fotos[i].alt
+  grande.onload=()=>{
+    grande.hidden=false
+    el('zoom').disabled=false
+    frame.classList.remove('waiting')
+    armar()
+  }
+  grande.onerror=()=>{
+    frame.classList.remove('waiting')
+    el('error').hidden=false
+    tocar(false)
+  }
+  grande.src=src(i)
+}
+function mudar(passo){
+  clearTimeout(relogio)
+  progresso.classList.remove('running')
+  pos=(pos+passo+fila.length)%fila.length
+  carregar()
+}
+function exibir(i,auto=false,favoritas=false){
+  invertendo=favoritas
+  fila=favoritas?selecionadas():[...todas]
+  pos=Math.max(0,fila.indexOf(i))
+  for(const id of ['prev','next','play'])el(id).hidden=fila.length<2
+  viewer.showModal()
+  el('close').focus({preventScroll:true})
+  history.pushState({album:album.id},'',location.href)
+  carregar()
+  tocar(auto)
+}
+function fechar(){
+  if(!viewer.open)return
+  tocar(false)
+  viewer.close()
+  if(history.state?.album===album.id)history.back()
+}
+addEventListener('popstate',()=>{if(viewer.open){tocar(false);viewer.close()}})
+viewer.oncancel=e=>{e.preventDefault();fechar()}
+viewer.onclose=()=>{if(somenteFavoritas&&!selecionadas().length)el('favorites').focus({preventScroll:true})}
+el('show').onclick=()=>exibir(0,true)
+el('expand').onclick=()=>exibir(Math.max(0,capa))
+el('close').onclick=fechar
+el('prev').onclick=()=>mudar(-1)
+el('next').onclick=()=>mudar(1)
+el('zoom').onclick=()=>zoom(!ampliada)
+el('retry').onclick=carregar
+el('play').onclick=()=>{
+  if(!rodando&&pos===fila.length-1)mudar(1)
+  if(ampliada)zoom(false)
+  tocar(!rodando)
+}
+el('like').onclick=()=>{
+  favoritar(fila[pos])
+  if(invertendo&&!curtidas.has(fotos[fila[pos]].src)){
+    fila=selecionadas()
+    if(!fila.length){fechar();return}
+    pos%=fila.length
+    for(const id of ['prev','next','play'])el(id).hidden=fila.length<2
+    if(fila.length<2)tocar(false)
+    carregar()
+  }
+}
+grande.onclick=e=>{
+  if(arrastou){arrastou=false;return}
+  const r=grande.getBoundingClientRect()
+  zoom(!ampliada,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)
+}
+frame.addEventListener('touchstart',e=>{
+  arrastou=false
+  toque=e.touches.length===1&&!ampliada?e.touches[0]:null
+},{passive:true})
+frame.addEventListener('touchend',e=>{
+  if(!toque)return
+  const dx=e.changedTouches[0].clientX-toque.clientX,dy=e.changedTouches[0].clientY-toque.clientY
+  toque=null
+  if(Math.abs(dx)>42&&Math.abs(dx)>1.3*Math.abs(dy)){
+    e.preventDefault()
+    arrastou=true
+    if(fila.length>1)mudar(dx>0?-1:1)
+    setTimeout(()=>{arrastou=false},360)
+  }
+},{passive:false})
+viewer.onkeydown=e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault()
+    if(fila.length>1)mudar(e.key==='ArrowRight'?1:-1)
+  }
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&rodando)tocar(false)})
+
+function zipFotos(lista) {
+  const tabela=Uint32Array.from({length:256},(_,c)=>{
+    for(let i=0;i<8;i++) c=(c>>>1)^(c&1?0xedb88320:0)
+    return c
+  })
+  function crc32(dados) {
+    let c=-1
+    for(let i=0;i<dados.length;i++) c=tabela[(c^dados[i])&255]^(c>>>8)
+    return ~c>>>0
+  }
+  const u16=n=>[n&255,n>>>8&255],u32=n=>[...u16(n),...u16(n>>>16)]
+  const arquivos=[],indice=[],d=new Date()
+  const hora=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1)
+  const data=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate()
+  let offset=0,tamanho=0
+  for(const {nome,dados} of lista){
+    if(!/^[A-Za-z0-9_-]+\.[A-Za-z0-9]+$/.test(nome)||nome.length>65535)throw Error('Nome de arquivo inválido')
+    const nomeBytes=Uint8Array.from(nome,c=>c.charCodeAt(0))
+    const n=dados.length
+    const cab=[...u16(20),0,0,0,0,...u16(hora),...u16(data),...u32(crc32(dados)),...u32(n),...u32(n),...u16(nome.length),0,0]
+    arquivos.push(new Uint8Array([80,75,3,4,...cab]),nomeBytes,dados)
+    indice.push(new Uint8Array([80,75,1,2,20,0,...cab,0,0,0,0,0,0,0,0,0,0,...u32(offset)]),nomeBytes)
+    offset+=30+nome.length+n
+    tamanho+=46+nome.length
+  }
+  if(lista.length>=65535||tamanho+offset>=0xffffffff)throw Error('Álbum grande demais para ZIP')
+  const total=u16(lista.length)
+  return arquivos.concat(indice,[new Uint8Array([80,75,5,6,0,0,0,0,...total,...total,...u32(tamanho),...u32(offset),0,0])])
+}
+async function baixar(botao, conjunto){
+  const original=botao.innerHTML
+  botao.disabled=true
+  botao.setAttribute('aria-busy','true')
+  botao.innerHTML=icon('download')+'<span class="btn-text">Preparando…</span>'
+  aviso('Preparando '+(conjunto.length===1?'1 foto':conjunto.length+' fotos')+' para baixar…')
+  try{
+    const lista=await Promise.all(conjunto.map(async i=>{
+      const r=await fetch(src(i),{cache:'force-cache'})
+      if(!r.ok||!r.headers.get('content-type')?.startsWith('image/'))throw Error('Foto indisponível')
+      return {nome:nome(i),dados:new Uint8Array(await r.arrayBuffer())}
+    }))
+    const arquivo=new Blob(zipFotos(lista),{type:'application/zip'})
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(arquivo)
+    a.download=album.id+(botao===el('downloadFav')?'-favoritas':'')+'.zip'
+    document.body.append(a)
+    a.click()
+    a.remove()
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+    aviso('Arquivo ZIP pronto para baixar.')
+  }catch{
+    aviso('Não foi possível preparar o ZIP. Tente de novo ou baixe uma foto por vez.')
+  }finally{
+    botao.disabled=false
+    botao.removeAttribute('aria-busy')
+    botao.innerHTML=original
+  }
+}
+el('download').onclick=e=>baixar(e.currentTarget,todas)
+el('downloadFav').onclick=e=>baixar(e.currentTarget,selecionadas())

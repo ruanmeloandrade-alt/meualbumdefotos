@@ -362,8 +362,10 @@ function botaoFolha(folha,delta,label){
   const btn=nova('button','inknav '+(delta>0?'fwd':'back'),folha)
   btn.type='button'
   btn.setAttribute('aria-label',label)
+  const inicio=label==='Voltar ao início'
+  if(inicio)btn.classList.add('inicio')
   if(delta<0)btn.innerHTML=desenhos.arrow
-  if(!retrato.matches||delta>0)btn.append(document.createTextNode(label))
+  if(!retrato.matches||delta>0||inicio)btn.append(document.createTextNode(label))
   if(delta>0)btn.insertAdjacentHTML('beforeend',desenhos.arrow)
   btn.onclick=()=>virar(delta)
 }
@@ -386,7 +388,7 @@ function folha(i,esquerda){
   if(fotos[i].foco&&i!==capa)print.style.setProperty('--focus',fotos[i].foco)
   img.src=src(i)
   const legenda=nova('span','caption',print,album.anotacoes[i])
-  if(!primeira&&esquerda&&i===0||i===capa||i===2)desenho(legenda,'','heart')
+  if((!primeira&&esquerda&&i===0)||i===capa||i===2)desenho(legenda,'','heart')
   if(primeira&&esquerda)desenho(f,'scribble','heart')
   if(!primeira&&ultima&&!esquerda)nova('div','photo-note',f,'Feliz Natal, '+album.nome+'!')
   desenho(f,'stars','stars')

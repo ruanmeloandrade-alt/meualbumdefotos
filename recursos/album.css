@@ -173,11 +173,11 @@ body{background:#321a10 url('madeira.png') center/cover fixed}
 .leaf svg{width:100%;height:auto;display:block;overflow:visible}
 .leaf .caption svg{width:7.5cqw;height:6.2cqw}
 .edition-label{left:32%;top:9%;width:62%;text-align:center;letter-spacing:.18em;font:700 3.35cqw/1.25 "Courier New",monospace;text-transform:uppercase;color:#883225;transform:rotate(-3deg)}
-.name{color:var(--green);top:11%;left:24%;width:72%;font:400 29.5cqw/1.18 var(--script);letter-spacing:-.03em;transform:rotate(-5deg);text-align:center}
+.name{color:var(--green);top:11%;left:24%;width:72%;font:400 min(28.5cqw,25.5cqh)/1.18 var(--script);letter-spacing:-.03em;transform:rotate(-5deg);text-align:center}
 .name:after{content:"";display:block;position:absolute;bottom:8%;left:11%;width:77%;height:9%;border:solid #7d241b;border-width:.53cqw 0 0;border-radius:50%;transform:rotate(1deg)}
-.titleleaf .pine{left:1%;top:3%;width:36%;transform:rotate(-13deg)}
+.titleleaf .pine{left:1%;top:3%;width:33%;transform:rotate(-13deg)}
 .titleleaf .stars{left:12%;top:27%}
-.titleleaf .print{top:42%;left:17%;width:66%;height:47%;--angle:-6deg}
+.titleleaf .print{top:44.2%;left:17%;width:66%;height:45.5%;--angle:-6deg}
 .titleleaf .print img{height:calc(100% - 10.5cqw)}
 .titleleaf .caption{height:10.5cqw;font-size:5.7cqw}
 .titleleaf .print:before{width:39%;transform:rotate(3deg);height:8.5cqw}
@@ -246,7 +246,7 @@ body{background:#321a10 url('madeira.png') center/cover fixed}
  .paper{background-size:186% 100%;background-position:right center;mask-image:linear-gradient(90deg,transparent,#000 1% 96%,transparent),linear-gradient(transparent,#000 2.4% 94%,transparent);mask-composite:intersect}
  .leaf.right{width:80.7%;right:10%}
  .coverleaf .print{height:55.5%;width:86%;top:30%;left:7.5%;--angle:2deg}
- .coverleaf .pine{top:3%;left:-1%;width:32%;transform:rotate(-12deg)}
+ .coverleaf .pine{top:3%;left:1%;width:28%;transform:rotate(-12deg)}
  .coverleaf .stars{top:8%;right:2%;width:10%}
  .coverleaf .name{font-size:min(27cqw,23cqh);top:5%;left:21%;width:68%}
  .coverleaf .edition-label{top:4.5%;left:24%;font-size:3.8cqw}
@@ -257,10 +257,14 @@ body{background:#321a10 url('madeira.png') center/cover fixed}
  .leaf .inknav{font-size:5.8cqw}
  .leaf .inknav.back{left:4%}
  .leaf .inknav.back svg{width:13cqw}
- .leaf .inknav.fwd{right:1%}
- .leaf.memory .pine{width:29%;top:1%;left:0;transform:rotate(-9deg)}
+ .leaf .inknav.fwd{right:2%}
+ .leaf .inknav.inicio{left:auto;right:3%;transform:rotate(-2deg)}
+ .leaf .inknav.inicio svg{transform:none}
+ .leaf .inknav.back:not(.inicio){min-width:38px}
+ .leaf .inknav{min-height:36px}
+ .leaf.memory .pine{width:26%;top:1.5%;left:2%;transform:rotate(-9deg)}
  .leaf.memory .stars{bottom:8%;left:auto;right:3%;width:13%}
- .leaf.memory.end .stars{top:3%}
+ .leaf.memory.end .stars{top:4%;left:auto;right:5%}
  .leaf.memory.end .photo-note{top:80%;font-size:6cqw}
  .turned,.turned.return,.turned.under,.turned.return.under{width:84%;left:6%;transform-origin:left;animation:pageOut .52s ease-in-out both}
  .turned.under,.turned.return{display:none}

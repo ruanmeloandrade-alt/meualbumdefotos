@@ -36,7 +36,7 @@ window.folhearAlbum = function({book, leaves, turn, retrato, atual, total, mostr
       const corte=criar(pai,'face-folha'+(ladoB?' verso-folha':''))
       const base=criar(corte,'papel-folha')
       base.style.width=px(papel)
-      base.style.left=px(1.85-inicio)
+      base.style.left=px(1.1-inicio)
       if(!original)return
       const copia=original.cloneNode(true)
       copia.style.left=px(ladoB?papel-conteudo-margem:margem)
@@ -75,10 +75,15 @@ window.folhearAlbum = function({book, leaves, turn, retrato, atual, total, mostr
           item.faixa.classList.toggle('de-costas',costas)
           item.costas=costas
         }
-        item.faixa.style.transform='matrix3d('+[c,dy,s,0, 0,1,0,0, -s,0,c,0, x,y,z,1].join(',')+')'
+        // No verso, projetar a partir da outra borda evita espelhar o texto
+        // e mantém a imagem e o papel no mesmo plano de composição.
+        const matriz=costas
+          ? [-c,-dy,-s,0, 0,1,0,0, s,0,-c,0, x+passo*c,y+passo*dy,z+passo*s,1]
+          : [c,dy,s,0, 0,1,0,0, -s,0,c,0, x,y,z,1]
+        item.faixa.style.transform='matrix3d('+matriz.join(',')+')'
         const luz=tom((i+1)/n)
-        item.luz.style.setProperty('--a',luzAnterior)
-        item.luz.style.setProperty('--b',luz)
+        item.luz.style.setProperty('--a',costas?luz:luzAnterior)
+        item.luz.style.setProperty('--b',costas?luzAnterior:luz)
         luzAnterior=luz
         x+=passo*c
         y+=passo*dy

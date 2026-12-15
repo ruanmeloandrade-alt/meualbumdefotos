@@ -3,14 +3,13 @@
 #turn:empty{display:none}
 #turn .faixa,#turn .sombra-folha{position:absolute;top:5.15%;height:85.1%;left:0}
 #turn .faixa{transform-origin:0 50%;transform-style:flat;will-change:transform;z-index:2}
-#turn .face-folha{position:absolute;top:0;bottom:0;left:-1.85px;right:-1.85px;overflow:hidden;}
-#turn .verso-folha{transform:scaleX(-1)}
+#turn .face-folha{position:absolute;top:0;bottom:0;left:-1.1px;right:-1.1px;overflow:hidden;}
 #turn .papel-folha{position:absolute;top:0;height:100%;background:#f6e6c9 url('livro.png') 85.7% 42%/270.27% 125% no-repeat;overflow:hidden;border-radius:1% 3.3% 3.3% 1%;box-shadow:inset -1.6px 0 #805e3352,inset 0 1px 1px #fff9e6,inset 0 -2px 1px #9a703d78}
 #turn .verso-folha .papel-folha{border-radius:3.3% 1% 1% 3.3%;background-position:14.4% 42%;box-shadow:inset 1.6px 0 #805e3352,inset 0 1px 1px #fff9e6,inset 0 -2px 1px #9a703d78}
 #turn .papel-folha>.leaf{top:0;height:100%;right:auto;bottom:auto}
 #turn .papel-folha:after{content:"";position:absolute;inset:0;z-index:10;background:linear-gradient(90deg,#43230840,transparent 8%,#fffcdf10 91%,#95572013 99%,#e7cda7bd);pointer-events:none}
 #turn .verso-folha .papel-folha:after{transform:scaleX(-1)}
-#turn .luz-folha{position:absolute;inset:0 -1.85px;z-index:3;pointer-events:none;background:linear-gradient(90deg,var(--a),var(--b))}
+#turn .luz-folha{position:absolute;inset:0 -1.1px;z-index:3;pointer-events:none;background:linear-gradient(90deg,var(--a),var(--b))}
 #turn .faixa:not(.de-costas) .verso-folha,#turn .faixa.de-costas .face-folha:not(.verso-folha){visibility:hidden}
 #turn .sombra-folha{z-index:1;pointer-events:none;transform-origin:left center;will-change:transform,opacity;border-radius:3%;background:linear-gradient(90deg,transparent,#2a13096b 33%,#200e06c4 50%,#29110485 65%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 6% 94%,transparent);mask-image:linear-gradient(transparent,#000 6% 94%,transparent)}
 #turn .argolas{position:absolute;inset:0;z-index:4;background:url('livro.png') center/100% 100% no-repeat;

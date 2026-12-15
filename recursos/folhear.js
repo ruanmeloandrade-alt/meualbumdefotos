@@ -2,6 +2,8 @@
 // Cada faixa acompanha a curvatura da mesma folha, com frente e verso legíveis.
 window.folhearAlbum = function({book, leaves, turn, retrato, atual, total, mostrar}){
   const reduzir = matchMedia('(prefers-reduced-motion: reduce)')
+  const modo = new URLSearchParams(location.search).get('folhear')
+  const suave = () => reduzir.matches && modo!=='1'
   const limitar = x => Math.min(1,Math.max(0,x))
   const px = n => n+'px'
   const criar = (pai,classe) => {
@@ -17,13 +19,14 @@ window.folhearAlbum = function({book, leaves, turn, retrato, atual, total, mostr
   }
 
   function desenhista(frente,verso,unica){
+    const discreta=suave()
     const largura=book.clientWidth
     const altura=book.clientHeight*.851
     const eixo=largura*(unica ? .07:.501)
     const papel=largura*(unica ? .838:.445)
     const margem=largura*(unica ? .023:.012)
     const conteudo=largura*(unica ? .807:.4325)
-    turn.style.setProperty('--distancia',px(papel*6.8))
+    turn.style.setProperty('--distancia',discreta?'none':px(papel*6.8))
     const n=unica?12:16
     const passo=papel/n
     const faixas=[]
@@ -53,8 +56,8 @@ window.folhearAlbum = function({book, leaves, turn, retrato, atual, total, mostr
       const fase=progresso*(unica ? .615:1)
       const a=fase*Math.PI
       const arco=Math.sin(a)
-      const curva=arco*(unica?1.02:.82)
-      const caimento=-altura*.034*arco
+      const curva=arco*(discreta ? .4 : unica ? 1.02 : .82)
+      const caimento=discreta ? 0 : -altura*.034*arco
       const tom=u=>{
         const t=a+curva*(1-2*u)
         const sombra=Math.pow(Math.abs(Math.sin(t)),2.1)*.34+.055*arco
@@ -67,7 +70,7 @@ window.folhearAlbum = function({book, leaves, turn, retrato, atual, total, mostr
         const item=faixas[i],u=(i+.5)/n
         const t=a+curva*(1-2*u),c=Math.cos(t),s=Math.sin(t)
         const dy=caimento*(.4+1.2*u)/papel
-        const costas=c*(papel*6.8-z)+(x-eixo)*s<0
+        const costas=discreta ? c<0 : c*(papel*6.8-z)+(x-eixo)*s<0
         if(item.costas!==costas){
           item.faixa.classList.toggle('de-costas',costas)
           item.costas=costas
@@ -108,7 +111,7 @@ window.folhearAlbum = function({book, leaves, turn, retrato, atual, total, mostr
     const ida=delta>0, unica=retrato.matches
     const antes=lados()
     mostrar(destino)
-    if(reduzir.matches||!book.clientWidth)return false
+    if(modo==='0'||!book.clientWidth)return false
     const depois=lados()
     // Avançar e voltar percorrem a mesma geometria em sentidos opostos.
     const de=ida?antes:depois,para=ida?depois:antes
@@ -132,7 +135,7 @@ window.folhearAlbum = function({book, leaves, turn, retrato, atual, total, mostr
     const acao=ativa
     const de=acao.progresso,distancia=final-de
     if(Math.abs(distancia)<.003){terminar(!!final);return}
-    const duracao=(acao.unica?990:1140)*Math.pow(Math.abs(distancia),.78)
+    const duracao=(suave() ? 670 : acao.unica ? 990 : 1140)*Math.pow(Math.abs(distancia),.78)
     let inicio
     function quadro(agora){
       if(ativa!==acao)return
@@ -174,7 +177,7 @@ window.folhearAlbum = function({book, leaves, turn, retrato, atual, total, mostr
       g.rumo=dx<0?1:-1
       g.distancia=book.clientWidth*(retrato.matches ? .78:.70)
       try{book.setPointerCapture(g.id)}catch{}
-      if(!reduzir.matches)iniciar(g.rumo)
+      if(modo!=='0')iniciar(g.rumo)
     }
     g.dist=-dx*g.rumo
     if(ativa)exibir(limitar((g.dist-8)/g.distancia))
@@ -187,7 +190,7 @@ window.folhearAlbum = function({book, leaves, turn, retrato, atual, total, mostr
     bloquearAte=performance.now()+390
     const confirmar=!!e&&e.type==='pointerup'&&g.dist>Math.min(55,g.distancia*.15)
     if(ativa)animar(confirmar?1:0)
-    else if(confirmar&&reduzir.matches)virar(g.rumo)
+    else if(confirmar&&modo==='0')virar(g.rumo)
   }
   window.addEventListener('pointerup',soltar)
   window.addEventListener('pointercancel',soltar)

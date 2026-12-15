@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noimageindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#24150e">
+  <title>Heloisa • Especial de Natal | Meu Álbum de Fotos</title>
+  <meta name="description" content="Sete lembranças do Natal da Heloisa e sua família.">
+  <meta property="og:title" content="Heloisa • Especial de Natal">
+  <meta property="og:description" content="Dezembro de 2026 · Meu Álbum de Fotos">
+  <link rel="icon" href="../recursos/album.svg">
+  <link rel="preload" href="../recursos/livro.png" as="image" fetchpriority="high">
+  <link rel="preload" href="../midia/heloisa-natal-2026/01.jpeg" as="image" fetchpriority="high">
+  <link rel="preload" href="../midia/heloisa-natal-2026/03.jpeg" as="image" media="(aspect-ratio > 11/10)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&amp;family=Caveat:wght@400;500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../recursos/album.css?v=4">
+  <link rel="stylesheet" href="papel.css?v=1">
+  <script src="heloisa.js?v=1" defer></script>
+  <script src="../recursos/natal.js?v=1" defer></script>
+</head>
+<body>
+  <main class="table" id="inicio" aria-label="Álbum de Natal da Heloisa">
+    <h1 class="sr">Heloisa • Natal em família • Dezembro de 2026</h1>
+    <div class="book" id="book" role="region" aria-roledescription="álbum" aria-label="Folhas do álbum">
+      <div class="paper" aria-hidden="true"></div>
+      <div id="leaves">
+        <div class="leaf left titleleaf welcome"><img class="pine" src="../recursos/ramo.png" alt=""><div class="edition-label">Especial de Natal</div><div class="name">Heloisa</div><div class="handdate">Dezembro de 2026</div></div>
+        <div class="leaf right wish welcome"><img class="pine" src="../recursos/ramo.png" alt=""><p class="salute">Heloisa</p><p class="greeting">Natal em família</p><span>Dezembro de 2026</span></div>
+      </div>
+      <div id="turn" aria-hidden="true"></div>
+    </div>
+    <nav hidden class="dock" aria-label="Controles do álbum">
+      <div class="dock-group">
+        <button id="openGallery" title="Todas as fotos" aria-label="Todas as fotos"><span data-icon="grid"></span><span class="dock-text">Todas as fotos</span></button>
+        <button id="show" title="Ver apresentação" aria-label="Ver apresentação"><span data-icon="play"></span></button>
+      </div>
+      <div class="dock-group pager">
+        <button id="previousSheet" title="Voltar uma página" aria-label="Voltar uma página"><span data-icon="prev"></span></button>
+        <span id="pageNo" aria-live="polite"></span>
+        <button id="nextSheet" title="Virar página" aria-label="Virar página"><span data-icon="next"></span></button>
+      </div>
+      <div class="dock-group">
+        <button id="share" aria-label="Compartilhar álbum" title="Compartilhar álbum"><span data-icon="share"></span></button>
+        <button id="download" aria-label="Baixar álbum completo em ZIP" title="Baixar álbum completo em ZIP"><span data-icon="download"></span><span class="btn-text">Baixar álbum</span></button>
+      </div>
+    </nav>
+    <noscript><div class="plain">Ative o JavaScript para folhear o álbum da Heloisa.</div></noscript>
+  </main>
+  <dialog id="contact" aria-label="Todas as fotos e favoritas">
+    <div class="gallery-header">
+      <h2>O Natal da Heloisa</h2>
+      <button class="round" id="hideGallery" aria-label="Voltar ao álbum" title="Voltar ao álbum"><span data-icon="close"></span></button>
+    </div>
+    <section class="wrap collection" id="fotos" aria-label="Fotos do ensaio">
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filtrar fotos">
+          <button type="button" id="all" aria-pressed="true">Todas as fotos <span id="count" class="count">7</span></button>
+          <button type="button" id="favorites" aria-pressed="false"><span data-icon="heart"></span>Favoritas<span class="count" id="nlikes" hidden></span></button>
+        </div>
+        <div class="switch" role="group" aria-label="Modo de visualização">
+          <button class="round" type="button" id="grid" aria-pressed="true" aria-label="Ver em grade" title="Ver em grade"><span data-icon="grid"></span></button>
+          <button class="round" type="button" id="list" aria-pressed="false" aria-label="Ver uma por linha" title="Ver uma por linha"><span data-icon="list"></span></button>
+        </div>
+      </div>
+      <div class="favnote" hidden><p>Suas favoritas ficam salvas neste navegador.</p><button id="downloadFav" type="button"><span data-icon="download"></span>Baixar favoritas</button></div>
+      <div class="gallery" id="gallery"></div>
+      <div class="empty" hidden>
+        <span data-icon="heart"></span>
+        <h2>Suas fotos favoritas</h2>
+        <p>Toque no coração de uma foto para guardá-la aqui.</p>
+        <button class="pill" id="back" type="button">Ver todas as fotos</button>
+      </div>
+      <p class="credit">Meu Álbum de Fotos · Natal da Heloisa</p>
+    </section>
+  </dialog>
+  <dialog id="viewer" aria-label="Visualizador do álbum">
+    <div class="lightbox">
+      <div class="light-top">
+        <span id="position" aria-live="polite"></span>
+        <div class="actions">
+          <button class="round" id="zoom" type="button" title="Ampliar" aria-label="Ampliar"><span data-icon="zoomin"></span></button>
+          <button class="round like" id="like" type="button" aria-label="Favoritar foto"><span data-icon="heart"></span></button>
+          <a class="round" id="single" aria-label="Baixar esta foto" title="Baixar esta foto" download><span data-icon="download"></span></a>
+          <button class="round" id="close" type="button" aria-label="Fechar" title="Fechar"><span data-icon="close"></span></button>
+        </div>
+      </div>
+      <div class="stage">
+        <div id="frame"><img id="large" alt="" draggable="false"></div>
+        <span id="error" hidden>Não foi possível abrir esta foto. <button id="retry" type="button">Tentar de novo</button></span>
+      </div>
+      <div class="light-controls">
+        <button type="button" class="round" id="prev" aria-label="Foto anterior" title="Foto anterior"><span data-icon="prev"></span></button>
+        <button type="button" class="round" id="play" aria-label="Iniciar apresentação" title="Iniciar apresentação"><span data-icon="play"></span></button>
+        <button type="button" class="round" id="next" aria-label="Próxima foto" title="Próxima foto"><span data-icon="next"></span></button>
+      </div>
+      <div class="progress"></div>
+    </div>
+  </dialog>
+  <dialog id="sharing" aria-labelledby="sharetitle">
+    <button class="round" id="cancel" aria-label="Fechar" type="button"><span data-icon="close"></span></button>
+    <h2 id="sharetitle">Compartilhar álbum</h2>
+    <p>Qualquer pessoa com o link pode ver e baixar as fotos.</p>
+    <input id="url" aria-label="Link do álbum" readonly>
+    <button class="pill" id="copy" type="button"><span data-icon="copy"></span><span>Copiar link</span></button>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script type="application/json" id="album-data">
+{
+  "id": "heloisa-natal-2026",
+  "nome": "Heloisa",
+  "edicao": "Especial de Natal",
+  "data": "Dezembro de 2026",
+  "anotacoes": [
+    "Nosso Natal",
+    "À porta de casa",
+    "Entre pinheiros",
+    "Biscoitos de Natal",
+    "Beijo de Natal",
+    "Nós quatro",
+    "Um dia de neve"
+  ],
+  "fotos": [
+    {
+      "src": "01.jpeg",
+      "alt": "A família de pijamas claros na cama, com um livro de Natal aberto",
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "src": "02.jpeg",
+      "alt": "Os quatro diante da porta verde enfeitada com guirlandas e laços vermelhos",
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "src": "03.jpeg",
+      "alt": "Família junto à caminhonete vermelha entre os pinheiros",
+      "w": 1536,
+      "h": 1024,
+      "larga": true
+    },
+    {
+      "src": "04.jpeg",
+      "alt": "Os quatro na cozinha preparando biscoitos em forma de estrela",
+      "w": 1536,
+      "h": 1024,
+      "larga": true
+    },
+    {
+      "src": "05.jpeg",
+      "alt": "Os pais se beijam enquanto os meninos brincam no tapete de pijamas xadrez",
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "src": "06.jpeg",
+      "alt": "Família reunida ao lado da árvore de Natal com presentes dourados",
+      "w": 1536,
+      "h": 1024,
+      "larga": true
+    },
+    {
+      "src": "07.jpeg",
+      "alt": "Os meninos de vermelho entre os pais, perto do boneco de neve",
+      "w": 1536,
+      "h": 1024,
+      "larga": true
+    }
+  ]
+}
+  </script>
+</body>
+</html>

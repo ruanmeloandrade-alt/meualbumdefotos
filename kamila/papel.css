@@ -13,7 +13,8 @@
 .wish .scribble{width:12%;color:#92261c;position:static;margin:6% auto 0}
 .wish .stars{top:12%;right:10%;width:12%}
 .wish .inknav.inicio{left:auto;right:7%}
-.book .leaf .print{--pad:2.2cqw;--label:10.4cqw;--maxw:78cqw;--maxh:74cqh;--center:47.5%;left:50%;top:var(--center);right:auto;bottom:auto;width:min(var(--maxw),calc((var(--maxh) - var(--label) - var(--pad))*var(--ratio) + 2*var(--pad)));height:auto;padding:var(--pad) var(--pad) 0;translate:-50% -50%}
+.book .leaf .print{--pad:2.2cqw;--label:10.4cqw;--maxw:78cqw;--maxh:74cqh;--center:47.5%}
+.book .leaf .print,.book .leaf.memory.landscape .print{left:50%;top:var(--center);right:auto;bottom:auto;width:min(var(--maxw),calc((var(--maxh) - var(--label) - var(--pad))*var(--ratio) + 2*var(--pad)));height:auto;padding:var(--pad) var(--pad) 0;translate:-50% -50%}
 .book .leaf .print img{width:100%;height:auto;aspect-ratio:var(--ratio);object-fit:contain}
 .book .leaf .print .caption{height:var(--label);font-size:clamp(3cqw,5.65cqw,calc(5.7cqh - .2cqw));letter-spacing:-.015em;gap:1.5cqw}
 .book .leaf .print .caption svg{width:6cqw;height:5.5cqw}

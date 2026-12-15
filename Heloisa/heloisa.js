@@ -339,7 +339,7 @@ const retrato=matchMedia('(max-aspect-ratio:11/10)')
 const ordem=[capa,2,1,3,4,5,6]
 const folios=[[2,capa],[1,3],[4,5],[6,null]]
 const paginacao=()=>retrato.matches?ordem.map(i=>[i]):folios
-let pagina=0,virando=false,toqueFolha=null,ignorarClique=false
+let pagina=0
 const desenhos={
  heart:'<svg viewBox="0 0 52 43" fill="none" stroke="currentColor" style="stroke-width:2.3"><path d="M26 40C16 30-1 16 4 8 9-2 21 7 24 15 30 3 41-3 47 5 54 17 33 34 26 40M25 39C16 22 3 20 6 8M24 17C32 2 51-4 47 11"/></svg>',
  stars:'<svg viewBox="0 0 76 64" stroke="currentColor" style="stroke-width:2.1"><path d="M28 6Q30 31 50 33Q29 33 26 58Q24 35 5 32Q27 30 28 6ZM59 1Q59 16 71 17Q58 19 58 32Q56 19 47 17Q58 15 59 1Z"/><path d="M59 41l-2 16m-8-9 18 2M8 12l5 6M10 53l5-6"/></svg>',
@@ -414,54 +414,43 @@ function folha(i,esquerda){
   }
   if(!esquerda)botaoFolha(f,ultima?-pagina:1,ultima?'Voltar ao início':'Virar a página')
 }
+const antecipadas=new Map()
+function prepararProxima(fotosDaPagina){
+  if(navigator.connection?.saveData)return
+  for(const i of fotosDaPagina||[]){
+    if(antecipadas.has(i))continue
+    const imagem=new Image()
+    imagem.fetchPriority='low'
+    imagem.src=src(i)
+    antecipadas.set(i,imagem)
+  }
+}
 function montar(){
   const pags=paginacao(),par=pags[pagina]
   leaves.replaceChildren()
   par.forEach((i,j)=>folha(i,!retrato.matches&&j===0&&par.length>1))
+  prepararProxima(pags[pagina+1]?.filter(i=>i!==null))
   el('previousSheet').disabled=pagina===0
   el('nextSheet').disabled=pagina===pags.length-1
   el('pageNo').textContent=(pagina+1)+' / '+pags.length
   el('pageNo').setAttribute('aria-label','Página '+(pagina+1)+' de '+pags.length)
 }
+const movimento=window.folhearAlbum?.({
+  book,leaves,turn,retrato,
+  atual:()=>pagina,
+  total:()=>paginacao().length,
+  mostrar:destino=>{pagina=destino;montar()}
+})
 function virar(passo){
-  if(virando||pagina+passo<0||pagina+passo>=paginacao().length)return
-  const lado=passo>0?'.right':'.left'
-  const antigo=leaves.querySelector(retrato.matches?'.right':lado)
-  pagina+=passo
-  montar()
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return
-  virando=true
-  const novo=leaves.querySelector(passo>0&&!retrato.matches?'.left':'.right')
-  for(const [n,baixo] of [[antigo,false],[novo,true]]){
-    if(!n)continue
-    const copia=nova('div','turned'+(passo<0?' return':'')+(baixo?' under':''),turn)
-    copia.inert=true
-    copia.append(n.cloneNode(true))
-  }
-  setTimeout(()=>{turn.replaceChildren();virando=false},retrato.matches?535:675)
+  if(movimento)return movimento.virar(passo)
+  if(pagina+passo>=0&&pagina+passo<paginacao().length){pagina+=passo;montar()}
 }
 retrato.addEventListener('change',()=>{
+  movimento?.cancelar()
   const previa=retrato.matches?folios[pagina].filter(i=>i!==null).at(-1):ordem[pagina]
   pagina=Math.max(0,paginacao().findIndex(p=>p.includes(previa)))
-  turn.replaceChildren()
   montar()
 })
-book.addEventListener('touchstart',e=>{
-  toqueFolha=e.touches.length===1?e.touches[0]:null
-  ignorarClique=false
-},{passive:true})
-book.addEventListener('touchend',e=>{
-  if(!toqueFolha)return
-  const dx=e.changedTouches[0].clientX-toqueFolha.clientX,dy=e.changedTouches[0].clientY-toqueFolha.clientY
-  toqueFolha=null
-  if(Math.abs(dx)>38&&Math.abs(dx)>1.25*Math.abs(dy)){
-    e.preventDefault()
-    ignorarClique=true
-    virar(dx>0?-1:1)
-    setTimeout(()=>ignorarClique=false,360)
-  }
-},{passive:false})
-book.addEventListener('click',e=>{if(ignorarClique){e.preventDefault();e.stopPropagation()}},true)
 el('previousSheet').onclick=()=>virar(-1)
 el('nextSheet').onclick=()=>virar(1)
 el('openGallery').onclick=()=>{indexDialog.showModal();indexDialog.scrollTop=0}

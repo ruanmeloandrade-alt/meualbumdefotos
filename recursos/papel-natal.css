@@ -26,6 +26,9 @@
 .book .leaf .print.plaid:before{height:7.2cqw;top:-3.55cqw}
 .book .leaf .print.double:before,.book .leaf .print.double:after{width:30%;height:7.7cqw}
 .book .leaf .print.double:after{right:-10%;bottom:1%}
+.book .leaf.memory .print.double:after{width:26%;height:6.35cqw;right:-11.5%}
+.book .leaf .print.double .caption{position:relative;z-index:4}
+.book .leaf.memory .print.double .caption{padding-right:2cqw}
 .book .leaf .print.double:before{left:-10%;top:1%}
 .book .leaf.memory.landscape .print{--maxw:82cqw}
 .book .leaf.memory .print{--angle:-3.25deg}

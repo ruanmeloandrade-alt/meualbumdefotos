@@ -3,3 +3,4 @@ Disallow: /ruan/
 Disallow: /kamila/
 Disallow: /midia/
 Disallow: /Heloisa/
+Disallow: /Elizama/

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="presente-fechado">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,116 +12,104 @@
   <meta property="og:description" content="Dezembro de 2026 · Meu Álbum de Fotos">
   <meta property="og:image" content="https://meualbumdefotos.com/ruan/fotos/capa.png">
   <link rel="icon" href="../recursos/album.svg">
-  <link rel="preload" href="../recursos/livro.png" as="image" fetchpriority="high">
+  <link rel="preload" href="../recursos/couro.jpg" as="image" fetchpriority="high">
+  <link rel="preload" href="../recursos/mesa.jpg" as="image" media="(aspect-ratio > 1/1)" fetchpriority="high">
+  <link rel="preload" href="../recursos/mesa-retrato.jpg" as="image" media="(max-aspect-ratio:1/1)" fetchpriority="high">
   <link rel="preload" href="fotos/capa.png" as="image" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Allura&amp;family=Caveat:wght@400;500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../recursos/album.css?v=4">
+  <link rel="stylesheet" href="../recursos/papel-natal.css?v=10">
   <link rel="stylesheet" href="../recursos/folhear.css?v=4">
-  <script src="../recursos/folhear.js?v=4" defer></script>
-  <script src="../recursos/album.js?v=5" defer></script>
-  <script src="../recursos/natal.js?v=1" defer></script>
+  <link rel="stylesheet" href="../recursos/presente.css?v=10">
+  <link rel="stylesheet" href="../recursos/fotografia.css?v=10">
+  <link rel="stylesheet" href="../recursos/carta.css?v=10">
+  <script src="../recursos/estrutura-natal.js?v=10" defer></script>
+  <script src="../recursos/folhear.js?v=10" defer></script>
+  <script src="../recursos/fotografia.js?v=10" defer></script>
+  <script src="../recursos/livro-natal.js?v=10" defer></script>
+  <script src="../recursos/carta.js?v=10" defer></script>
+  <script src="../recursos/natal.js?v=10" defer></script>
+  <script src="../recursos/presente.js?v=10" defer></script>
 </head>
 <body>
-  <main class="table" id="inicio" aria-label="Álbum de Natal de Ruan">
-    <h1 class="sr">Ruan • Natal em família • Dezembro de 2026</h1>
-    <div class="book" id="book" role="region" aria-roledescription="álbum" aria-label="Folhas do álbum">
-      <div class="paper" aria-hidden="true"></div>
-      <div id="leaves"></div>
-      <div id="turn" aria-hidden="true"></div>
-    </div>
-    <nav class="dock" aria-label="Controles do álbum">
-      <div class="dock-group">
-        <button id="openGallery" title="Todas as fotos" aria-label="Todas as fotos"><span data-icon="grid"></span><span class="dock-text">Todas as fotos</span></button>
-        <button id="show" title="Ver apresentação" aria-label="Ver apresentação"><span data-icon="play"></span></button>
-      </div>
-      <div class="dock-group pager">
-        <button id="previousSheet" title="Voltar uma página" aria-label="Voltar uma página"><span data-icon="prev"></span></button>
-        <span id="pageNo" aria-live="polite"></span>
-        <button id="nextSheet" title="Virar página" aria-label="Virar página"><span data-icon="next"></span></button>
-      </div>
-      <div class="dock-group">
-        <button id="share" aria-label="Compartilhar álbum" title="Compartilhar álbum"><span data-icon="share"></span></button>
-        <button id="download" aria-label="Baixar álbum completo em ZIP" title="Baixar álbum completo em ZIP"><span data-icon="download"></span><span class="btn-text">Baixar álbum</span></button>
-      </div>
-    </nav>
-    <noscript><div class="plain">Ative o JavaScript para folhear o álbum.<br><a href="fotos/capa.png">Capa</a> · <a href="fotos/01.png">Foto 1</a> · <a href="fotos/02.png">Foto 2</a> · <a href="fotos/03.png">Foto 3</a> · <a href="fotos/04.png">Foto 4</a> · <a href="fotos/05.png">Foto 5</a></div></noscript>
-  </main>
-  <dialog id="contact" aria-label="Todas as fotos e favoritas">
-    <div class="gallery-header">
-      <h2>O Natal de Ruan</h2>
-      <button class="round" id="hideGallery" aria-label="Voltar ao álbum" title="Voltar ao álbum"><span data-icon="close"></span></button>
-    </div>
-    <section class="wrap collection" id="fotos" aria-label="Fotos do ensaio">
-      <div class="toolbar">
-        <div class="filters" role="group" aria-label="Filtrar fotos">
-          <button type="button" id="all" aria-pressed="true">Todas as fotos <span id="count" class="count">6</span></button>
-          <button type="button" id="favorites" aria-pressed="false"><span data-icon="heart"></span>Favoritas<span class="count" id="nlikes" hidden></span></button>
-        </div>
-        <div class="switch" role="group" aria-label="Modo de visualização">
-          <button class="round" type="button" id="grid" aria-pressed="true" aria-label="Ver em grade" title="Ver em grade"><span data-icon="grid"></span></button>
-          <button class="round" type="button" id="list" aria-pressed="false" aria-label="Ver uma por linha" title="Ver uma por linha"><span data-icon="list"></span></button>
-        </div>
-      </div>
-      <div class="favnote" hidden><p>Suas favoritas ficam salvas neste navegador.</p><button id="downloadFav" type="button"><span data-icon="download"></span>Baixar favoritas</button></div>
-      <div class="gallery" id="gallery"></div>
-      <div class="empty" hidden>
-        <span data-icon="heart"></span>
-        <h2>Suas fotos favoritas</h2>
-        <p>Toque no coração de uma foto para guardá-la aqui.</p>
-        <button class="pill" id="back" type="button">Ver todas as fotos</button>
-      </div>
-      <p class="credit">Meu Álbum de Fotos · Demonstração com imagens geradas por IA</p>
-    </section>
-  </dialog>
-  <dialog id="viewer" aria-label="Visualizador do álbum">
-    <div class="lightbox">
-      <div class="light-top">
-        <span id="position" aria-live="polite"></span>
-        <div class="actions">
-          <button class="round" id="zoom" type="button" title="Ampliar" aria-label="Ampliar"><span data-icon="zoomin"></span></button>
-          <button class="round like" id="like" type="button" aria-label="Favoritar foto"><span data-icon="heart"></span></button>
-          <a class="round" id="single" aria-label="Baixar esta foto" title="Baixar esta foto" download><span data-icon="download"></span></a>
-          <button class="round" id="close" type="button" aria-label="Fechar" title="Fechar"><span data-icon="close"></span></button>
-        </div>
-      </div>
-      <div class="stage">
-        <div id="frame"><img id="large" alt="" draggable="false"></div>
-        <span id="error" hidden>Não foi possível abrir esta foto. <button id="retry" type="button">Tentar de novo</button></span>
-      </div>
-      <div class="light-controls">
-        <button type="button" class="round" id="prev" aria-label="Foto anterior" title="Foto anterior"><span data-icon="prev"></span></button>
-        <button type="button" class="round" id="play" aria-label="Iniciar apresentação" title="Iniciar apresentação"><span data-icon="play"></span></button>
-        <button type="button" class="round" id="next" aria-label="Próxima foto" title="Próxima foto"><span data-icon="next"></span></button>
-      </div>
-      <div class="progress"></div>
-    </div>
-  </dialog>
-  <dialog id="sharing" aria-labelledby="sharetitle">
-    <button class="round" id="cancel" aria-label="Fechar" type="button"><span data-icon="close"></span></button>
-    <h2 id="sharetitle">Compartilhar álbum</h2>
-    <p>Qualquer pessoa com o link pode ver e baixar as fotos.</p>
-    <input id="url" aria-label="Link do álbum" readonly>
-    <button class="pill" id="copy" type="button"><span data-icon="copy"></span><span>Copiar link</span></button>
-  </dialog>
-  <div id="toast" role="status"></div>
+  <noscript><p class="plain">Ative o JavaScript para abrir o álbum de Natal.</p></noscript>
   <script type="application/json" id="album-data">
-  {
-    "id":"ruan-natal-2026",
-    "nome":"Ruan",
-    "edicao":"Especial de Natal",
-    "data":"Dezembro de 2026",
-    "anotacoes":["O último enfeite","A surpresa","Beijo de mãe","Só mais uma história…","Dezembro de 2026","Natal em família"],
-    "fotos":[
-      {"src":"01.png","alt":"Pai e filha penduram uma bola dourada na árvore de Natal"},
-      {"src":"02.png","alt":"Menina abraça um presente de laço vermelho"},
-      {"src":"03.png","alt":"Beijo da mãe na bochecha da filha perto da janela"},
-      {"src":"04.png","alt":"Família lendo um livro no tapete junto à árvore","larga":true},
-      {"src":"05.png","alt":"Enfeite vermelho com detalhes dourados entre os galhos de pinheiro","larga":true,"foco":"35% 50%"},
-      {"src":"capa.png","alt":"Família sorrindo no sofá em frente à lareira","larga":true,"foco":"88% 50%","celular":"82% 50%"}
+{
+  "id": "ruan-natal-2026",
+  "nome": "Ruan",
+  "edicao": "Especial de Natal",
+  "data": "Dezembro de 2026",
+  "anotacoes": [
+    "O último enfeite",
+    "A surpresa",
+    "Beijo de mãe",
+    "Só mais uma história…",
+    "Dezembro de 2026",
+    "Natal em família"
+  ],
+  "fotos": [
+    {
+      "src": "01.png",
+      "alt": "Pai e filha penduram uma bola dourada na árvore de Natal",
+      "w": 1122,
+      "h": 1402
+    },
+    {
+      "src": "02.png",
+      "alt": "Menina abraça um presente de laço vermelho",
+      "w": 1122,
+      "h": 1402
+    },
+    {
+      "src": "03.png",
+      "alt": "Beijo da mãe na bochecha da filha perto da janela",
+      "w": 1122,
+      "h": 1402
+    },
+    {
+      "src": "04.png",
+      "alt": "Família lendo um livro no tapete junto à árvore",
+      "larga": true,
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "src": "05.png",
+      "alt": "Enfeite vermelho com detalhes dourados entre os galhos de pinheiro",
+      "larga": true,
+      "foco": "35% 50%",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "src": "capa.png",
+      "alt": "Família sorrindo no sofá em frente à lareira",
+      "larga": true,
+      "foco": "88% 50%",
+      "celular": "82% 50%",
+      "w": 1942,
+      "h": 809
+    }
+  ],
+  "pasta": "fotos/",
+  "folios": [
+    [
+      4,
+      5
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
     ]
-  }
+  ],
+  "capa": 5
+}
   </script>
 </body>
 </html>

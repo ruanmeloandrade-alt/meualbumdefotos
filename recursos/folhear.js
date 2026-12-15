@@ -1,6 +1,6 @@
 'use strict'
 // Cada faixa acompanha a curvatura da mesma folha, com frente e verso legíveis.
-window.folhearAlbum = function({book, leaves, turn, retrato, atual, total, mostrar}){
+window.folhearAlbum = function({book, leaves, turn, retrato, atual, total, mostrar, concluiu}){
   const reduzir = matchMedia('(prefers-reduced-motion: reduce)')
   const modo = new URLSearchParams(location.search).get('folhear')
   const suave = () => reduzir.matches && modo!=='1'
@@ -105,6 +105,7 @@ window.folhearAlbum = function({book, leaves, turn, retrato, atual, total, mostr
     turn.replaceChildren()
     book.classList.remove('folheando')
     if(!confirmar)mostrar(a.origem)
+    concluiu?.(confirmar)
     const proxima=fila
     fila=0
     if(proxima)virar(proxima)
@@ -116,14 +117,17 @@ window.folhearAlbum = function({book, leaves, turn, retrato, atual, total, mostr
     const ida=delta>0, unica=retrato.matches
     const antes=lados()
     mostrar(destino)
-    if(modo==='0'||!book.clientWidth)return false
+    if(modo==='0'||!book.clientWidth){concluiu?.(true);return false}
     const depois=lados()
     // Avançar e voltar percorrem a mesma geometria em sentidos opostos.
     const de=ida?antes:depois,para=ida?depois:antes
-    if(!de.dir||(!unica&&!para.esq))return false
+    if(!de.dir||(!unica&&!para.esq)){concluiu?.(true);return false}
     const oculta=ida?depois.esq:depois.dir
     const fixa=ida?antes.esq:antes.dir
     book.classList.add('folheando')
+    const duracao=suave()?670:unica?990:1140
+    window.somDoAlbum?.folha(duracao)
+    if(!suave())window.presenteNatal?.faiscas(ida,unica,duracao)
     if(fixa)turn.append(fixa)
     const pintar=desenhista(de.dir,para.esq,unica)
     if(oculta)oculta.style.visibility='hidden'
@@ -168,7 +172,7 @@ window.folhearAlbum = function({book, leaves, turn, retrato, atual, total, mostr
   }
   book.addEventListener('pointerdown',e=>{
     if(!e.isPrimary){if(gesto)soltar(null);return}
-    if(ativa||e.button!==0)return
+    if(ativa||e.button!==0||book.closest('[inert]'))return
     bloquearAte=0
     gesto={id:e.pointerId,x:e.clientX,y:e.clientY,rumo:0,dist:0}
   })

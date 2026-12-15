@@ -1,0 +1,20 @@
+/* Elevação da impressão sobre o álbum, mantendo os controles do visualizador. */
+#viewer{background:transparent}
+#viewer::backdrop{background:rgba(18,12,8,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#viewer.foto-sobe::backdrop{animation:fotografia-escurece .56s ease-out both}
+#viewer.foto-desce::backdrop{animation:fotografia-clareia .58s ease-in both}
+@keyframes fotografia-escurece{from{background:transparent;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+@keyframes fotografia-clareia{to{background:transparent;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+#viewer.foto-sobe .light-top,#viewer.foto-sobe .light-controls{animation:fotografia-controles .37s .18s ease-out both}
+@keyframes fotografia-controles{from{opacity:0}}
+#viewer.foto-desce .light-top,#viewer.foto-desce .light-controls{opacity:0;transition:opacity .2s ease-in}
+#viewer.foto-desce .lightbox{pointer-events:none}
+#viewer.foto-sobe #large,#viewer.foto-desce #large,#viewer.foto-sobe .waiting:after{opacity:0}
+#viewer .foto-voo{position:absolute;z-index:3;pointer-events:none;transform-origin:center;will-change:transform;isolation:isolate}
+#viewer .foto-voo>img{display:block;position:absolute;inset:0;width:100%;height:100%;user-select:none;object-fit:contain}
+#viewer .foto-papel{position:absolute;background:#fffdf6;border-radius:1px;overflow:hidden}
+#viewer .foto-legenda{position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:center;gap:.24em;font:500 var(--letra)/1 var(--hand);white-space:nowrap;color:#3e3029;transform:rotate(-1deg)}
+#viewer .foto-legenda svg{display:block;width:1.07em;height:1em;color:#9a271a}
+#leaves .print.foto-retirada{box-shadow:none;background:transparent}
+#leaves .foto-retirada>img,#leaves .foto-retirada>.caption,#contact .foto-retirada>img{visibility:hidden}
+#leaves .print.foto-retirada::before,#leaves .print.foto-retirada::after{opacity:.35}

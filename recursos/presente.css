@@ -1,0 +1,99 @@
+/* O cenário segue o enquadramento das duas mesas, inclusive em telas altas. */
+html{background:#160c07;overflow-x:hidden}
+html.presente-fechado,html.presente-fechado body{height:100%;overflow:hidden}
+body{background:#291508;color:var(--ink)}
+#noite,.vinheta,#po-dourado,.mesa{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#noite{position:fixed;isolation:isolate;--tecido:url('./mesa.jpg');--alto:clamp(56vw,100dvh,75vw);--cx:90.6%;--cy:80.85%;background:#251105}
+.mesa{background-image:var(--tecido);background-repeat:no-repeat;background-position:center;background-size:100% 100%}
+.mesa-fundo{background-size:100% 130%;filter:brightness(.9)}
+.mesa-topo,.mesa-base{height:var(--alto)}
+.mesa-topo{bottom:auto;mask-image:linear-gradient(black 35%,transparent 57%);-webkit-mask-image:linear-gradient(black 35%,transparent 57%)}
+.mesa-base{top:auto;mask-image:linear-gradient(transparent 41%,black 65%);-webkit-mask-image:linear-gradient(transparent 41%,black 65%)}
+.vinheta{background:radial-gradient(ellipse at 51% 40%,transparent 22%,#18080324 70%,#0d030256);box-shadow:inset 0 0 7vmin #18070035}
+@media(min-aspect-ratio:19/10){#noite{--alto:100dvh}}
+@media(max-aspect-ratio:1/1){
+ #noite{--tecido:url('./mesa-retrato.jpg');--alto:clamp(125vw,100dvh,176vw);--cx:91.75%;--cy:92.15%}
+ .mesa-fundo{background-size:100% 145%}
+ .mesa-topo{mask-image:linear-gradient(black 26%,transparent 44%);-webkit-mask-image:linear-gradient(black 26%,transparent 44%)}
+ .mesa-base{mask-image:linear-gradient(transparent 50%,black 78%);-webkit-mask-image:linear-gradient(transparent 50%,black 78%)}
+}
+#chama,#reflexo-vela,.luz-natal{position:absolute;translate:-50% -50%;display:block;left:var(--cx);top:var(--cy);mix-blend-mode:screen}
+#chama{width:clamp(6px,1.15vw,20px);aspect-ratio:.65;background:radial-gradient(ellipse at 51% 65%,#fffff6 20%,#fff3ac 55%,#ff9c1844 90%);border-radius:80% 24% 64% 54%;transform-origin:50% 90%;box-shadow:0 0 .6em .2em #ffc04d9c,0 0 2.4em 1.4em #ff92294a}
+#reflexo-vela{width:43vw;aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse,#ffc53e83,#ee742a42 23%,#d465161e 47%,transparent 70%)}
+.luz-natal{width:clamp(48px,9vmin,156px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fffde3 0 2%,#ffdd808f 6%,#ffae2352 18%,#ffaa2221 35%,transparent 67%)}
+#po-dourado i,.ouro-voando{position:absolute;background:#ffdf88;box-shadow:0 0 6px 1px #ffac3b96;border-radius:100%;pointer-events:none}
+#po-dourado i{opacity:0}
+#po-dourado i:nth-child(4n),.ouro-voando{border-radius:0;background:#fff3ae;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%)}
+.ouro-voando{z-index:12;filter:drop-shadow(0 0 3px #ffc561)}
+html:not(.sereno) #chama{animation:vela-viva 1.63s ease-in-out infinite alternate}
+html:not(.sereno) #reflexo-vela{animation:lume 2.24s ease-in-out infinite alternate}
+html:not(.sereno) .luz-natal{animation:lume var(--tempo) ease-in-out var(--atraso) infinite alternate}
+html:not(.sereno) #po-dourado i{animation:po var(--tempo) linear var(--atraso) infinite}
+@keyframes vela-viva{0%{transform:rotate(-6deg) scale(.94,1.08)}21%{transform:rotate(10deg) scale(.9,.85)}33%{transform:rotate(-8deg) scale(.86,.96)}58%{transform:rotate(7deg) scale(1.05,1.18)}79%{transform:rotate(-3deg) scale(.92,1.04)}100%{transform:rotate(2deg) scale(1,.88)}}
+@keyframes lume{from{opacity:.55;transform:scale(.82)}to{opacity:1;transform:scale(1.09)}}
+@keyframes po{0%{opacity:0;transform:translate3d(0,25px,0)}30%,68%{opacity:.82}100%{opacity:0;transform:translate3d(var(--x),-94px,0) rotate(80deg)}}
+#boas-vindas{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(14px,2.4svh,32px);padding:max(13px,env(safe-area-inset-top)) 0 max(14px,env(safe-area-inset-bottom));overflow:hidden;isolation:isolate;--largura:min(84vw,58svh,calc(80svh - 124px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),790px)}
+#espaco-capa{position:relative;width:var(--largura);aspect-ratio:4/5;flex:none;cursor:pointer;isolation:isolate;container-type:inline-size}
+#estojo,#tampa,.lado-capa,.corte-livro,.projecao-tampa,.borda-capa{position:absolute;inset:0}
+#estojo{transform-origin:0 50%;perspective:calc(5 * var(--largura));perspective-origin:0 50%}
+#tampa{transform-origin:.6% 50%;transform-style:preserve-3d;will-change:transform}
+.lado-capa{backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3.1% 2% 2% 3.1%;isolation:isolate;overflow:hidden}
+.corte-livro{inset:2% -.28% -1.2% .45%;background:#082b20;border-radius:3% 2.5% 2.8% 3%;box-shadow:0 .5cqw .52cqw #100900c9,0 2.5cqw 2.85cqw -.4cqw #120701e0,1.7cqw 4cqw 6cqw #0d05009e}
+.corte-livro:before{content:"";position:absolute;inset:0 .3% .52% 4.8%;border-radius:1% 1% 1.7% 2%;background:linear-gradient(90deg,#40240e91,transparent 6%,#fff6ae27 50%,#652c056b 100%),repeating-linear-gradient(#c4aa76 0 .8px,#ebd19c 1px 1.7px,#8b6b4282 1.8px 2px)}
+.corte-livro:after{content:"";position:absolute;inset:0 -.2% 0 0;border:solid #0b2118;border-width:0 .55cqw .42cqw 2.7cqw;border-radius:inherit}
+.projecao-tampa{inset:1% 0 0;background:linear-gradient(90deg,#15090199,#15090146);border-radius:2.2%;box-shadow:0 1.22cqw 1.7cqw #140700b8;transform-origin:0 52%;pointer-events:none}
+.capa-frente{background:#143d30 url('./couro.jpg') center/100% 100% no-repeat;box-shadow:inset 0 0 1px .2cqw #e5bb7552,inset 0 -1.2cqw .9cqw -.45cqw #120a04aa,0 .41cqw .54cqw #120a02bf;transform:translateZ(.52cqw);color:#f7db9d}
+.capa-frente:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#020e09a8 1%,transparent 7%,#ffffff09 23%,#27765f12 58%,#020e0745);mix-blend-mode:normal}
+.capa-frente:after{content:"";position:absolute;inset:-15% -70%;pointer-events:none;background:linear-gradient(112deg,transparent 41%,#ffe9b724 48%,#fff8c824 50%,transparent 59%);mix-blend-mode:screen;transform:translateX(-77%)}
+html:not(.sereno) .capa-frente:after{animation:brilho-couro 8s 2.8s ease-in-out infinite}
+@keyframes brilho-couro{0%{transform:translateX(-65%)}24%,100%{transform:translateX(70%)}}
+.capa-interna{transform:rotateY(180deg) translateZ(.52cqw);background:linear-gradient(135deg,#132e23,#29513e 36%,#0c2a1a 92%);padding:4%;box-shadow:inset 0 0 0 .3cqw #c8ae70,inset 0 0 0 1.3cqw #163229,inset 0 0 0 1.53cqw #bb985ca1}
+.capa-interna>div{height:100%;display:grid;place-content:center;justify-items:center;gap:5cqw;background:#f7e7c7 url('./livro.png') 14.4% 42%/270% 125%;border-radius:2%;box-shadow:0 .55cqw 1.7cqw #110b03a1}
+.capa-interna img{width:40cqw;transform:rotate(12deg)}
+.capa-interna i{width:26cqw;height:1px;background:#b49355}
+.borda-capa{left:auto;width:1.1cqw;transform-origin:50% 50%;transform:translateX(50%) rotateY(90deg);background:linear-gradient(90deg,#09271c,#59714a 46%,#263a24 60%,#755a24);border-radius:10%}
+.folia-titulo,.folia-data,#nome-capa,.flor-ouro,.foto-capa{position:absolute;left:53.1%;translate:-50% -50%;text-align:center;white-space:nowrap}
+.folia-titulo,.folia-data,#nome-capa{width:86%;margin:0;color:#fcdf92;background:linear-gradient(165deg,#ffefb9 7%,#b98a36 30%,#ffe6a3 49%,#f2ca72 75%,#b07828 96%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 .24cqw .15cqw #000e)}
+.folia-titulo{top:10.1%;font:600 3.95cqw/1.33 'Cormorant Garamond',Georgia,serif;letter-spacing:.18em;text-transform:uppercase}
+.flor-ouro{top:15.4%;width:31%;color:#e9c377}
+.flor-ouro svg{display:block;width:100%;height:auto}
+.foto-capa{top:43.7%;padding:1.3cqw;border:.32cqw solid #967035;background:linear-gradient(135deg,#be9154,#ffdf8b 17%,#996427 33%,#ffde89 54%,#956523 70%,#ffda94 85%,#946533);box-shadow:inset 0 0 0 .33cqw #ffebb29c,inset 0 0 0 .63cqw #684419cc,0 .6cqw 1.5cqw #0009,0 0 0 .3cqw #362712}
+.foto-capa:before{content:"";position:absolute;inset:-1.2cqw;border:1px solid #c49c60aa;pointer-events:none}
+.foto-capa img{width:100%;height:auto;display:block;box-shadow:0 0 0 .31cqw #503116;object-fit:contain}
+#nome-capa{top:78%;font:400 15.7cqw/1.32 Allura,'Caveat',cursive;letter-spacing:-.025em;padding:.45cqw}
+.folia-data{top:87.65%;font:600 3.25cqw/1.32 'Cormorant Garamond',Georgia,serif;letter-spacing:.14em;font-variant:small-caps}
+#tampa.horizontal .foto-capa{top:43.6%}
+#tampa.horizontal #nome-capa{top:72.5%;font-size:18.4cqw}
+#tampa.horizontal .folia-titulo{top:16%}
+#tampa.horizontal .flor-ouro{top:22%}
+#tampa.horizontal .folia-data{top:84%}
+#convite{display:flex;align-items:center;flex-direction:column;gap:clamp(8px,1.5svh,19px);position:relative;z-index:2;isolation:isolate}
+#convite:before{content:"";position:absolute;inset:-24% -25% -48%;background:radial-gradient(ellipse,#170800a8,transparent 69%);pointer-events:none;z-index:-1}
+#convite p{margin:0;color:#ffefd4;font:500 clamp(22px,min(4.15svh,3.5vw),42px)/1.14 'Caveat',cursive;text-shadow:0 2px 4px #160900,0 1px 14px #1e0901;text-align:center;max-width:92vw;text-wrap:balance}
+#abrir-presente{color:#382007;padding:0 1.5em;min-height:clamp(46px,7svh,64px);font:700 clamp(16px,2.35svh,22px)/1.1 'Cormorant Garamond',Georgia,serif;letter-spacing:.025em;gap:.66em;border:1px solid #ffe3a3;border-radius:.55em;background:linear-gradient(103deg,#c69446,#f8d990 27%,#ffedbd 52%,#d4a75e);box-shadow:inset 0 0 0 2px #b68742,inset 0 .3em 1.1em #fff1b85e,0 .17em .05em #65411f,0 .34em .8em #230d01af;position:relative;overflow:hidden}
+#abrir-presente svg{width:1.25em;height:1.25em}
+#abrir-presente:after{position:absolute;content:"";inset:0;background:linear-gradient(112deg,transparent 25%,#fff6de7a,transparent 70%);transform:translateX(-140%)}
+html:not(.sereno) #abrir-presente:after{animation:seda 6.4s 4.2s ease-in-out infinite}
+@keyframes seda{0%{transform:translateX(-120%)}29%,100%{transform:translateX(125%)}}
+#abrir-presente:hover{filter:brightness(1.08);transform:translateY(-1px)}
+#abrir-presente:focus-visible,#espaco-capa:focus-visible{outline:3px solid #fff8df;outline-offset:5px}
+@media(max-width:640px){#convite p{font-size:clamp(21px,5.85vw,30px);max-width:85vw}#abrir-presente{font-size:18px}#boas-vindas{gap:clamp(20px,3.5svh,34px);--largura:min(85vw,calc(80svh - 174px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),475px)}#chama{width:2.4vw}}
+@media(max-height:560px) and (orientation:landscape){#boas-vindas{flex-direction:row;gap:5vw;--largura:min(42vw,66svh)}#convite p{font-size:clamp(19px,4.4svh,26px);max-width:38vw}#abrir-presente{font-size:16px;min-height:39px}}
+#inicio{position:relative;z-index:1;overflow:hidden;background:radial-gradient(ellipse,#230c0100 48%,#1406014d);min-height:100svh}
+.presente-fechado #inicio{visibility:hidden}
+.presente-fechado.em-abertura #inicio{visibility:visible}
+#inicio .dock{text-shadow:0 2px 4px #170800;isolation:isolate;position:relative}
+#inicio .dock:before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-3px -3vw -12px;background:linear-gradient(transparent,#1b090299 40%,#170800ad);mask-image:linear-gradient(90deg,transparent,#000 4% 96%,transparent)}
+#toast{z-index:55}
+#inicio .inknav.surpresa{right:5%;color:#76231c}
+#inicio .inknav.surpresa svg{width:10cqw}
+#inicio .wish .inknav.surpresa{position:absolute}
+#inicio .book .leaf .print img{object-fit:contain}
+.book .leaf .print .caption{font-size:min(5.45cqw,5.3cqh)}
+html[data-album="ruan-natal-2026"] .book .leaf.coverleaf .print{--maxw:86cqw}
+html[data-album="ruan-natal-2026"] .book .leaf.coverleaf .print .caption{font-size:5.9cqw}
+html[data-album="kamila-natal-2026"] .book .leaf.memory:not(.landscape) .print .caption{font-size:min(4.65cqw,4.5cqh)}
+@media(max-aspect-ratio:11/10){#inicio .leaf .inknav.surpresa{right:3%}}
+@media(max-width:760px){#contact .gallery:not(.single) .photo:not(.wide):last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:68%}}
+
+#book:focus{outline:none}

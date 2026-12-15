@@ -1,0 +1,72 @@
+/* Só o álbum da Kamila. As molduras acompanham as proporções das sete fotos. */
+.leaf .name{top:14%;font-size:min(24.2cqw,22cqh);width:72%;left:22%;line-height:1.18}
+.leaf .name:after{bottom:5%;left:8%;width:86%}
+.leaf.titleleaf .pine{width:30%;left:1.5%}
+.leaf.titleleaf .edition-label{left:27%}
+.leaf .handdate{position:absolute;left:2%;top:56%;width:93%;text-align:center;color:var(--wine);font:500 7.5cqw/1 var(--hand);transform:rotate(-4deg)}
+.leaf .handdate:before{content:"♡";font:400 16cqw/1 Georgia;display:block;margin-bottom:6cqw}
+.leaf.wish{display:flex;align-items:center;justify-content:center;flex-direction:column;padding:0 7cqw 8%;text-align:center;color:var(--green)}
+.leaf.wish .pine{position:static;width:41%;margin:0 auto 8%;transform:rotate(8deg)}
+.wish .salute{font:normal 14cqw/1.1 var(--script);transform:rotate(-3deg)}
+.wish .greeting{margin:5% auto 3%;font:500 7cqw/1.1 var(--hand);color:var(--wine);transform:rotate(-3deg)}
+.wish>span{font:600 3.45cqw/1.3 "Courier New",monospace;letter-spacing:.06em;text-transform:uppercase;margin-top:9%}
+.wish .scribble{width:12%;color:#92261c;position:static;margin:6% auto 0}
+.wish .stars{top:12%;right:10%;width:12%}
+.wish .inknav.inicio{left:auto;right:7%}
+.book .leaf .print{--pad:2.2cqw;--label:10.4cqw;--maxw:78cqw;--maxh:74cqh;--center:47.5%;left:50%;top:var(--center);right:auto;bottom:auto;width:min(var(--maxw),calc((var(--maxh) - var(--label) - var(--pad))*var(--ratio) + 2*var(--pad)));height:auto;padding:var(--pad) var(--pad) 0;translate:-50% -50%}
+.book .leaf .print img{width:100%;height:auto;aspect-ratio:var(--ratio);object-fit:contain}
+.book .leaf .print .caption{height:var(--label);font-size:clamp(3cqw,5.65cqw,calc(5.7cqh - .2cqw));letter-spacing:-.015em;gap:1.5cqw}
+.book .leaf .print .caption svg{width:6cqw;height:5.5cqw}
+.book .titleleaf .print{--maxh:46cqh;--maxw:66cqw;--center:66%;--label:9cqw;--pad:2cqw}
+.book .titleleaf .print .caption{font-size:5cqw}
+.book .coverleaf .print{--maxh:76cqh;--maxw:81cqw;--label:11.5cqw;--center:48%}
+.book .leaf.coverleaf .print .caption{font-size:6.8cqw}
+.book .coverleaf .pine{bottom:4%;width:27%}
+.book .leaf .print.plaid:before{height:7.2cqw;top:-3.55cqw}
+.book .leaf .print.double:before,.book .leaf .print.double:after{width:30%;height:7.7cqw}
+.book .leaf .print.double:after{right:-10%;bottom:1%}
+.book .leaf .print.double:before{left:-10%;top:1%}
+.book .leaf.memory.landscape .print{--maxw:82cqw}
+.book .leaf.memory .print{--angle:-3.25deg}
+.book .leaf.memory.right .print{--angle:3.25deg}
+.book .leaf.memory .print[data-idx="5"]{--angle:2.6deg}
+.book .leaf.memory .print[data-idx="6"]{--angle:-2.8deg}
+.book .leaf.memory .print[data-idx="7"]{--angle:-3deg}
+.book .leaf.memory .print[data-idx="7"] .caption{font-size:min(4.5cqw,4.45cqh)}
+.book .leaf.memory .print[data-idx="5"] .caption{font-size:5cqw}
+.welcome .salute{display:none}
+#notice{font:500 1.15rem/1.35 var(--hand);text-align:center;color:#fff2dc;text-shadow:0 1px 2px #1c0d05;padding:.8rem 1rem;min-height:58px}
+#notice button{display:inline-block;color:inherit;margin-left:.65em;text-decoration:underline}
+#contact .gallery:not(.single) .photo .view{aspect-ratio:4/5}
+#contact .gallery:not(.single) .wide .view img{object-fit:contain}
+#contact .gallery:not(.single) .wide{background:#fffcf6}
+#contact .gallery:not(.single){grid-template-columns:repeat(4,minmax(0,1fr))}
+#contact .gallery:not(.single) #foto-2{grid-column:span 2;grid-row:1}
+#contact .gallery:not(.single) #foto-2 .view{aspect-ratio:auto;height:100%;position:absolute;inset:0}
+#contact .gallery:not(.single) #foto-2 img{object-fit:cover}
+#contact .gallery:not(.single) .photo .like{top:auto;bottom:8px;right:8px}
+#contact .gallery:not(.single) .photo .save{right:auto;left:8px;bottom:8px}
+#contact .gallery:not(.single) #foto-2{min-height:210px}
+#contact #gallery.single .photo .view{height:auto}
+@media(max-aspect-ratio:11/10){
+ .book .leaf.left.welcome{display:none}
+ .book .leaf.right.welcome{padding:4% 5% 12%}
+ .welcome .salute{display:block;font-size:23cqw}
+ .leaf.coverleaf .name{top:7.5%;font-size:min(23cqw,18.2cqh);left:19%;width:73%}
+ .leaf.coverleaf .edition-label{font-size:3.65cqw;top:4%;left:23%}
+ .book .leaf.coverleaf .print{--maxh:57cqh;--center:56.5%;--maxw:83cqw;--label:9cqw;--pad:2cqw}
+ .book .leaf.coverleaf .print .caption{font-size:5.6cqw}
+ .book .leaf.coverleaf .print.double:before,.book .leaf.coverleaf .print.double:after{height:6.7cqw}
+ .book .leaf.coverleaf .pine{width:23%;top:2.5%}
+ .book .leaf.coverleaf .stars{top:4%;width:8%;right:1%}
+ .book .leaf.memory .print{--maxh:75cqh;--maxw:82cqw;--center:47%}
+ .book .leaf.memory.end .print{--maxh:67cqh;--center:43.5%}
+ .book .leaf.memory.end .photo-note{top:80%}
+ .book .leaf .inknav{font-size:6cqw}
+ .book .leaf.memory.landscape .print{--maxw:85cqw}
+}
+@media(max-width:760px){
+ #contact .gallery:not(.single){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #contact .gallery:not(.single) #foto-2{grid-row:auto;aspect-ratio:1.5;min-height:0}
+ #contact .gallery:not(.single) .photo{border-width:4px;border-bottom-width:10px}
+}

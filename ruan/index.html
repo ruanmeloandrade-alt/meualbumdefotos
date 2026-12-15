@@ -12,32 +12,44 @@
   <meta property="og:description" content="Dezembro de 2026 · Meu Álbum de Fotos">
   <meta property="og:image" content="https://meualbumdefotos.com/ruan/fotos/capa.png">
   <link rel="icon" href="../recursos/album.svg">
+  <link rel="preload" href="../recursos/livro.png" as="image" fetchpriority="high">
   <link rel="preload" href="fotos/capa.png" as="image" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../recursos/album.css?v=2">
-  <script src="../recursos/album.js?v=2" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&amp;family=Caveat:wght@400;500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../recursos/album.css?v=3">
+  <script src="../recursos/album.js?v=3" defer></script>
 </head>
 <body>
-  <main id="inicio">
-    <header class="cover">
-      <img id="cover" src="fotos/capa.png" width="1942" height="809" fetchpriority="high" alt="Família sorrindo no sofá em frente à lareira">
-      <div class="top wrap">
-        <div class="brand"><span data-icon="logo"></span><span>Meu Álbum <i>de Fotos</i></span></div>
-        <div class="actions">
-          <button class="glass round" type="button" id="share" aria-label="Compartilhar álbum" title="Compartilhar álbum"><span data-icon="share"></span></button>
-          <button class="pill ivory" id="download" type="button" aria-label="Baixar álbum completo em ZIP"><span data-icon="download"></span><span class="btn-text">Baixar álbum</span></button>
-        </div>
+  <main class="table" id="inicio" aria-label="Álbum de Natal de Ruan">
+    <h1 class="sr">Ruan • Natal em família • Dezembro de 2026</h1>
+    <div class="book" id="book" role="region" aria-roledescription="álbum" aria-label="Folhas do álbum">
+      <div class="paper" aria-hidden="true"></div>
+      <div id="leaves"></div>
+      <div id="turn" aria-hidden="true"></div>
+    </div>
+    <nav class="dock" aria-label="Controles do álbum">
+      <div class="dock-group">
+        <button id="openGallery" title="Todas as fotos" aria-label="Todas as fotos"><span data-icon="grid"></span><span class="dock-text">Todas as fotos</span></button>
+        <button id="show" title="Ver apresentação" aria-label="Ver apresentação"><span data-icon="play"></span></button>
       </div>
-      <div class="intro wrap">
-        <div class="edition"><span data-icon="branch"></span>Especial de Natal</div>
-        <h1>Ruan</h1>
-        <p class="info">Dezembro de 2026<span class="dot" aria-hidden="true"></span><span id="total">6 fotos</span></p>
-        <button class="pill glass" id="show" type="button"><span data-icon="play"></span>Ver apresentação</button>
+      <div class="dock-group pager">
+        <button id="previousSheet" title="Voltar uma página" aria-label="Voltar uma página"><span data-icon="prev"></span></button>
+        <span id="pageNo" aria-live="polite"></span>
+        <button id="nextSheet" title="Virar página" aria-label="Virar página"><span data-icon="next"></span></button>
       </div>
-      <button class="expand glass round" type="button" id="expand" aria-label="Ampliar foto da capa" title="Ampliar foto da capa"><span data-icon="expand"></span></button>
-    </header>
+      <div class="dock-group">
+        <button id="share" aria-label="Compartilhar álbum" title="Compartilhar álbum"><span data-icon="share"></span></button>
+        <button id="download" aria-label="Baixar álbum completo em ZIP" title="Baixar álbum completo em ZIP"><span data-icon="download"></span><span class="btn-text">Baixar álbum</span></button>
+      </div>
+    </nav>
+    <noscript><div class="plain">Ative o JavaScript para folhear o álbum.<br><a href="fotos/capa.png">Capa</a> · <a href="fotos/01.png">Foto 1</a> · <a href="fotos/02.png">Foto 2</a> · <a href="fotos/03.png">Foto 3</a> · <a href="fotos/04.png">Foto 4</a> · <a href="fotos/05.png">Foto 5</a></div></noscript>
+  </main>
+  <dialog id="contact" aria-label="Todas as fotos e favoritas">
+    <div class="gallery-header">
+      <h2>O Natal de Ruan</h2>
+      <button class="round" id="hideGallery" aria-label="Voltar ao álbum" title="Voltar ao álbum"><span data-icon="close"></span></button>
+    </div>
     <section class="wrap collection" id="fotos" aria-label="Fotos do ensaio">
       <div class="toolbar">
         <div class="filters" role="group" aria-label="Filtrar fotos">
@@ -57,14 +69,9 @@
         <p>Toque no coração de uma foto para guardá-la aqui.</p>
         <button class="pill" id="back" type="button">Ver todas as fotos</button>
       </div>
-      <noscript><p>Ative o JavaScript para abrir o álbum ou escolha uma foto.</p><a href="fotos/01.png">Foto 1</a> · <a href="fotos/02.png">Foto 2</a> · <a href="fotos/03.png">Foto 3</a> · <a href="fotos/04.png">Foto 4</a> · <a href="fotos/05.png">Foto 5</a> · <a href="fotos/capa.png">Capa</a></noscript>
+      <p class="credit">Meu Álbum de Fotos · Demonstração com imagens geradas por IA</p>
     </section>
-  </main>
-  <footer class="wrap">
-    <div class="flourish"><span data-icon="star"></span></div>
-    <a class="brand" href="#inicio" aria-label="Voltar ao início"><span data-icon="logo"></span><span>Meu Álbum <i>de Fotos</i></span></a>
-    <p>Álbum de demonstração com imagens geradas por IA</p>
-  </footer>
+  </dialog>
   <dialog id="viewer" aria-label="Visualizador do álbum">
     <div class="lightbox">
       <div class="light-top">
@@ -99,6 +106,10 @@
   <script type="application/json" id="album-data">
   {
     "id":"ruan-natal-2026",
+    "nome":"Ruan",
+    "edicao":"Especial de Natal",
+    "data":"Dezembro de 2026",
+    "anotacoes":["O último enfeite","A surpresa","Beijo de mãe","Só mais uma história…","Dezembro de 2026","Natal em família"],
     "fotos":[
       {"src":"01.png","alt":"Pai e filha penduram uma bola dourada na árvore de Natal"},
       {"src":"02.png","alt":"Menina abraça um presente de laço vermelho"},

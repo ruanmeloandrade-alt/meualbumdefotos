@@ -28,7 +28,7 @@ const album=JSON.parse(el('album-data').textContent)
 const fotos=album.fotos, todas=fotos.map((_,i)=>i)
 const src=i=>'fotos/'+encodeURIComponent(fotos[i].src)
 const nome=i=>album.id+'-'+String(i+1).padStart(2,'0')+'.'+fotos[i].src.split('.').pop()
-const capa=fotos.findIndex(f=>el('cover').getAttribute('src')==='fotos/'+f.src)
+const capa=fotos.findIndex(f=>f.src==='capa.png')
 const chave='album:v1:'+album.id
 const galeria=el('gallery'),viewer=el('viewer'),grande=el('large'),frame=el('frame')
 const selecionadas=()=>todas.filter(i=>curtidas.has(fotos[i].src))
@@ -105,7 +105,6 @@ for(const i of todas){
   item.append(abrir,coracao,baixarFoto)
   galeria.append(item)
 }
-el('total').textContent=fotos.length+(fotos.length===1?' foto':' fotos')
 el('count').textContent=fotos.length
 el('all').onclick=()=>filtrar(false)
 el('back').onclick=()=>{filtrar(false);el('all').focus()}
@@ -205,7 +204,7 @@ function mudar(passo){
 }
 function exibir(i,auto=false,favoritas=false){
   vendoFavoritas=favoritas
-  fila=favoritas?selecionadas():[...todas]
+  fila=favoritas?selecionadas():indexDialog.open?[...todas]:[...ordem]
   pos=Math.max(0,fila.indexOf(i))
   for(const id of ['prev','next','play'])el(id).hidden=fila.length<2
   viewer.showModal()
@@ -223,8 +222,8 @@ function fechar(){
 addEventListener('popstate',()=>{if(viewer.open){tocar(false);viewer.close()}})
 viewer.oncancel=e=>{e.preventDefault();fechar()}
 viewer.onclose=()=>{if(somenteFavoritas&&!selecionadas().length)el('favorites').focus({preventScroll:true})}
-el('show').onclick=()=>exibir(0,true)
-el('expand').onclick=()=>exibir(Math.max(0,capa))
+el('show').onclick=()=>exibir(capa,true)
+
 el('close').onclick=fechar
 el('prev').onclick=()=>mudar(-1)
 el('next').onclick=()=>mudar(1)
@@ -334,3 +333,129 @@ async function baixar(botao, conjunto){
 }
 el('download').onclick=e=>baixar(e.currentTarget,todas)
 el('downloadFav').onclick=e=>baixar(e.currentTarget,selecionadas())
+
+const book=el('book'), leaves=el('leaves'),turn=el('turn'),indexDialog=el('contact')
+const retrato=matchMedia('(max-aspect-ratio:11/10)')
+const ordem=[capa,...todas.filter(i=>i!==capa)]
+const folios=[[ordem.at(-1),capa]]
+for(let i=1;i<ordem.length-1;i+=2)folios.push(ordem.slice(i,Math.min(i+2,ordem.length-1)))
+const paginacao=()=>retrato.matches?ordem.map(i=>[i]):folios
+let pagina=0,virando=false,toqueFolha=null,ignorarClique=false
+const desenhos={
+ heart:'<svg viewBox="0 0 52 43" fill="none" stroke="currentColor" style="stroke-width:2.3"><path d="M26 40C16 30-1 16 4 8 9-2 21 7 24 15 30 3 41-3 47 5 54 17 33 34 26 40M25 39C16 22 3 20 6 8M24 17C32 2 51-4 47 11"/></svg>',
+ stars:'<svg viewBox="0 0 76 64" stroke="currentColor" style="stroke-width:2.1"><path d="M28 6Q30 31 50 33Q29 33 26 58Q24 35 5 32Q27 30 28 6ZM59 1Q59 16 71 17Q58 19 58 32Q56 19 47 17Q58 15 59 1Z"/><path d="M59 41l-2 16m-8-9 18 2M8 12l5 6M10 53l5-6"/></svg>',
+ arrow:'<svg viewBox="0 0 74 33" stroke="currentColor" style="stroke-width:2.6"><path d="M2 26Q35 5 70 16M56 3l15 13q-14 2-20 11M70 16l-11 5"/></svg>'
+}
+function nova(tag,estilo,pai,txt){
+  const n=document.createElement(tag)
+  n.className=estilo
+  if(txt)n.textContent=txt
+  pai.append(n)
+  return n
+}
+function desenho(pai,classe,qual){
+  const n=nova('span',classe,pai)
+  n.setAttribute('aria-hidden','true')
+  n.innerHTML=desenhos[qual]
+}
+function botaoFolha(folha,delta,label){
+  const btn=nova('button','inknav '+(delta>0?'fwd':'back'),folha)
+  btn.type='button'
+  btn.setAttribute('aria-label',label)
+  if(delta<0)btn.innerHTML=desenhos.arrow
+  if(!retrato.matches||delta>0)btn.append(document.createTextNode(label))
+  if(delta>0)btn.insertAdjacentHTML('beforeend',desenhos.arrow)
+  btn.onclick=()=>virar(delta)
+}
+function folha(i,esquerda){
+  const primeira=!pagina,ultima=pagina===paginacao().length-1
+  const tipo=primeira?(esquerda?'titleleaf':'coverleaf'):'memory'+(fotos[i].larga?' landscape':'')+(!esquerda&&ultima?' end':'')
+  const f=nova('div','leaf '+(esquerda?'left ':'right ')+tipo,leaves)
+  if(primeira&&(esquerda||retrato.matches)){
+    nova('div','edition-label',f,album.edicao)
+    nova('div','name',f,album.nome)
+  }
+  const fita=primeira?(esquerda?'plaid':'double'):(i%2?'plaid':'double')
+  const print=nova('button','print '+fita,f)
+  print.type='button'
+  print.setAttribute('aria-label','Ampliar • '+fotos[i].alt)
+  print.onclick=()=>exibir(i)
+  const img=nova('img','',print)
+  img.draggable=false
+  img.alt=fotos[i].alt
+  if(fotos[i].foco&&i!==capa)print.style.setProperty('--focus',fotos[i].foco)
+  img.src=src(i)
+  const legenda=nova('span','caption',print,album.anotacoes[i])
+  if(!primeira&&esquerda&&i===0||i===capa||i===2)desenho(legenda,'','heart')
+  if(primeira&&esquerda)desenho(f,'scribble','heart')
+  if(!primeira&&ultima&&!esquerda)nova('div','photo-note',f,'Feliz Natal, '+album.nome+'!')
+  desenho(f,'stars','stars')
+  const pine=nova('img','pine',f)
+  pine.alt=''
+  pine.src='../recursos/ramo.png'
+  if(esquerda||retrato.matches){
+    if(!primeira)botaoFolha(f,-1,'Voltar')
+  }
+  if(!esquerda)botaoFolha(f,ultima?-pagina:1,ultima?'Voltar ao início':'Virar a página')
+}
+function montar(){
+  const pags=paginacao(),par=pags[pagina]
+  leaves.replaceChildren()
+  par.forEach((i,j)=>folha(i,!retrato.matches&&j===0&&par.length>1))
+  el('previousSheet').disabled=pagina===0
+  el('nextSheet').disabled=pagina===pags.length-1
+  el('pageNo').textContent=(pagina+1)+' / '+pags.length
+  el('pageNo').setAttribute('aria-label','Página '+(pagina+1)+' de '+pags.length)
+}
+function virar(passo){
+  if(virando||pagina+passo<0||pagina+passo>=paginacao().length)return
+  const lado=passo>0?'.right':'.left'
+  const antigo=leaves.querySelector(retrato.matches?'.right':lado)
+  pagina+=passo
+  montar()
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return
+  virando=true
+  const novo=leaves.querySelector(passo>0&&!retrato.matches?'.left':'.right')
+  for(const [n,baixo] of [[antigo,false],[novo,true]]){
+    if(!n)continue
+    const copia=nova('div','turned'+(passo<0?' return':'')+(baixo?' under':''),turn)
+    copia.inert=true
+    copia.append(n.cloneNode(true))
+  }
+  setTimeout(()=>{turn.replaceChildren();virando=false},retrato.matches?535:675)
+}
+retrato.addEventListener('change',()=>{
+  const previa=retrato.matches?folios[pagina].at(-1):ordem[pagina]
+  pagina=Math.max(0,paginacao().findIndex(p=>p.includes(previa)))
+  turn.replaceChildren()
+  montar()
+})
+book.addEventListener('touchstart',e=>{
+  toqueFolha=e.touches.length===1?e.touches[0]:null
+  ignorarClique=false
+},{passive:true})
+book.addEventListener('touchend',e=>{
+  if(!toqueFolha)return
+  const dx=e.changedTouches[0].clientX-toqueFolha.clientX,dy=e.changedTouches[0].clientY-toqueFolha.clientY
+  toqueFolha=null
+  if(Math.abs(dx)>38&&Math.abs(dx)>1.25*Math.abs(dy)){
+    e.preventDefault()
+    ignorarClique=true
+    virar(dx>0?-1:1)
+    setTimeout(()=>ignorarClique=false,360)
+  }
+},{passive:false})
+book.addEventListener('click',e=>{if(ignorarClique){e.preventDefault();e.stopPropagation()}},true)
+el('previousSheet').onclick=()=>virar(-1)
+el('nextSheet').onclick=()=>virar(1)
+el('openGallery').onclick=()=>{indexDialog.showModal();indexDialog.scrollTop=0}
+el('hideGallery').onclick=()=>indexDialog.close()
+indexDialog.addEventListener('click',e=>{
+  const r=indexDialog.getBoundingClientRect()
+  if(e.target===indexDialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))indexDialog.close()
+})
+document.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]'))return
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();virar(e.key==='ArrowRight'?1:-1)}
+})
+montar()
